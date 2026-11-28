@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>بسمعلكم — مقارنة البنوك والأسعار في مصر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--card:#fff;--ink:#14231f;--mute:#56645f;--line:#e3dfd5;
+  --brand:#0f5c4d;--brand2:#0b4439;--gold:#b8892b;--goldbg:#fbf2dc;
+  --ok:#17794a;--okbg:#e2f4ea;--warn:#8a5200;--warnbg:#fff0d6;--bad:#a63a2b;--badbg:#fbe4e0;
+  --shadow:0 1px 2px rgba(20,35,31,.06),0 6px 20px rgba(20,35,31,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1714;--card:#16221e;--ink:#eaf1ee;--mute:#a3b7af;--line:#27372f;
+  --brand:#3fbf9f;--brand2:#2a9a7e;--gold:#e0b04e;--goldbg:#2d2610;
+  --ok:#5fd39a;--okbg:#14301f;--warn:#f0b35a;--warnbg:#33260c;--bad:#ff8f7e;--badbg:#3a1a15;--shadow:none}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.6;font-size:15px}
+a{color:var(--brand)}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+header.top{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:18px 0 0}
+@media (prefers-color-scheme:dark){header.top{color:#04120d}}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-size:28px;font-weight:800}
+.logo span{font-size:13px;opacity:.9}
+.mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px}
+.status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}
+.pill.live{background:var(--okbg);color:var(--ok)}
+.pill.ind{background:var(--warnbg);color:var(--warn)}
+.pill.old{background:var(--badbg);color:var(--bad)}
+.pill.gray{background:var(--line);color:var(--mute)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:transparent;border:0;color:inherit;opacity:.85;padding:10px 16px;font-weight:700;cursor:pointer;border-radius:12px 12px 0 0;white-space:nowrap}
+nav.tabs button[aria-current=page]{background:var(--bg);color:var(--brand);opacity:1}
+main{padding:18px 0 50px;outline:none}
+.banner{background:var(--goldbg);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.card h2,.card h3{margin:0 0 8px;font-size:16px}
+.kpi small{color:var(--mute);display:block}
+.kpi b{font-size:26px;font-weight:800;color:var(--brand)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#04120d}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters input,.filters select,.field input,.field select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+.filters input[type=search]{flex:1 1 200px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
+.field input,.field select{color:var(--ink);font-weight:500;font-size:15px}
+textarea{width:100%;min-height:70px;direction:ltr;font-family:ui-monospace,monospace;font-size:12px}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#04120d}}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--brand) 8%,var(--card));font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap;user-select:none}
+th.nosort{cursor:default}
+tr:last-child td{border-bottom:0}
+td.rate{font-weight:800;color:var(--brand);font-size:17px;white-space:nowrap}
+.src{font-size:12px;color:var(--mute)}
+.src a{color:var(--mute)}
+.star{background:none;border:0;cursor:pointer;font-size:20px;color:var(--mute);padding:0 4px;line-height:1}
+.star.on{color:var(--gold)}
+.small{font-size:12.5px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px}
+.rowtools{display:flex;gap:4px;align-items:center}
+.cmp{width:20px;height:20px;accent-color:var(--brand)}
+.tbl-wrap{overflow-x:auto}
+ltr,bdi{unicode-bidi:isolate}
+@media(max-width:720px){
+  table.resp,table.resp thead,table.resp tbody,table.resp tr,table.resp td{display:block}
+  table.resp thead{display:none}
+  table.resp{background:transparent;border:0;box-shadow:none;border-radius:0}
+  table.resp tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:8px 12px;box-shadow:var(--shadow)}
+  table.resp td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:12px}
+  table.resp td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;font-weight:700;flex:0 0 auto}
+  table.resp td>*:not(.x){text-align:left}
+  table.resp td.rate{font-size:20px}
+}
+.tl{margin:0;padding:0;list-style:none}
+.tl li{position:relative;padding:0 22px 14px 0;border-right:2px solid var(--line);margin-right:6px}
+.tl li::before{content:"";position:absolute;right:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.tl li.up::before{background:var(--bad)}.tl li.down::before{background:var(--ok)}.tl li.hold::before{background:var(--mute)}
+.tl b{display:block}
+.up-t{color:var(--bad)}.down-t{color:var(--ok)}
+.res{background:color-mix(in srgb,var(--brand) 10%,var(--card));border-radius:12px;padding:12px 14px;margin-top:10px}
+.res div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.res b{font-size:18px;color:var(--brand)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.cmpgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.cmpcard dl{margin:0}
+.cmpcard dt{font-size:12.5px;color:var(--mute);font-weight:700;margin-top:8px}
+.cmpcard dd{margin:0;font-weight:500}
+footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);padding:18px 0 40px}
+.hide{display:none!important}
+.chartbox{direction:ltr}
+.chartbox svg{width:100%;height:auto;display:block;overflow:visible}
+.chartbox text{font-family:'Tajawal',sans-serif;fill:var(--mute);font-size:11px}
+.chartbox .ax{stroke:var(--line);stroke-width:1}
+.chartbox .l1{stroke:var(--brand);fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chartbox .l2{stroke:var(--gold);fill:none;stroke-width:2.5;stroke-dasharray:6 4;stroke-linejoin:round}
+.chartbox circle{fill:var(--card);stroke:var(--brand);stroke-width:2;cursor:pointer}
+.chartbox circle.c2{stroke:var(--gold)}
+.chartbox circle:hover,.chartbox circle:focus{r:7;outline:none;stroke-width:3}
+.read{min-height:1.6em;font-weight:700;color:var(--ink);direction:rtl}
+.win{color:var(--ok);font-weight:800}
+.duel td:first-child{font-weight:700;color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo"><div class="mark" aria-hidden="true">🏦</div><div><b>بسمعلكم</b><br><span>قارن بنوك مصر وأسعارها في مكان واحد</span></div></div>
+      <div class="status">
+        <span id="liveChip" class="pill live" role="status">● مباشر</span>
+        <span id="clock" class="small" style="color:inherit;opacity:.95" aria-hidden="true">التحديث التالي بعد 50 ث</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="أقسام التطبيق"><button data-t="banks" aria-current="page">مقارنة البنوك</button><button data-t="duel">بنك مقابل بنك</button><button data-t="cbe">البنك المركزي</button><button data-t="markets">الذهب والعملات</button><button data-t="tools">الحاسبات</button><button data-t="alerts">التنبيهات</button><button data-t="favs">المفضلة</button><button data-t="compare">جنب بعض</button></nav>
+  </div>
+</header>
+<main class="wrap" id="app" tabindex="-1">
+  <div class="banner">⚠️ <b>أرقام غير مباشرة:</b> مجمّعة من صحافة مصرفية ومواقع مقارنة (المصدر والتاريخ على كل صف) وليست من واجهة رسمية للبنوك. الصفوف بوسم «سابق لقرار 29 أكتوبر» أقدم من رفع الفائدة وقد تغيّرت. لم أجد أرقامًا منشورة للأهلي الكويتي وبنك أبوظبي الأول (شهادات) وغيرهما، فلم أدرجها بدل التخمين.</div>
+  <div class="grid g3" style="margin-bottom:12px">
+    <div class="card kpi"><small>أعلى عائد معلن بعد القرار (متغير)</small><b><bdi dir="ltr">20.50%</bdi></b></div>
+    <div class="card kpi"><small>أعلى عائد ثابت بعد القرار (3 سنوات)</small><b><bdi dir="ltr">19.00%</bdi></b></div>
+    <div class="card kpi"><small>فائدة الإيداع لليلة واحدة (المركزي)</small><b><bdi dir="ltr">20%</bdi></b></div></div>
+  <div class="sub" role="group" aria-label="نوع المنتج"><button class="chip" aria-pressed="true" data-sub="certs">شهادات الادخار</button><button class="chip" aria-pressed="false" data-sub="accts">الحسابات</button><button class="chip" aria-pressed="false" data-sub="loans">القروض الشخصية</button><button class="chip" aria-pressed="false" data-sub="cards">بطاقات الائتمان</button></div>
+  <div class="filters">
+    <input type="search" id="q" aria-label="بحث" placeholder="ابحث باسم البنك أو المنتج…" value="">
+    <select id="fb" aria-label="البنك"><option value="">كل البنوك</option><option>البنك الأهلي المصري</option><option>التعمير والإسكان</option><option>بنك الإسكندرية</option><option>بنك القاهرة</option><option>بنك قناة السويس</option><option>بنك مصر</option><option>CIB</option><option>HSBC مصر</option><option>QNB مصر</option></select>
+    <select id="f1" aria-label="النوع"><option value="">النوع: الكل</option><option>متغير</option><option>ثابت</option></select><select id="f2" aria-label="الدورية"><option value="">الدورية: الكل</option><option>شهري</option><option>ربع سنوي</option><option>يومي</option><option>نصف سنوي</option><option>سنوي</option></select>
+    <button class="btn ghost" id="reset">مسح الفلاتر</button>
+  </div>
+  <div id="tbl"><div class="small" style="margin-bottom:8px" aria-live="polite">26 نتيجة · اضغط عنوان العمود للترتيب · ☑ للمقارنة (حتى 3) · ★ للمفضلة</div><table class="resp"><thead><tr><th class="nosort"><span class="sr" style="position:absolute;left:-9999px">إجراءات</span></th><th scope="col" tabindex="0" data-s="bank" class="">البنك</th><th scope="col" tabindex="0" data-s="name" class="">الشهادة</th><th scope="col" tabindex="0" data-s="kind" class="">النوع</th><th scope="col" tabindex="0" data-s="rate" class="" aria-sort="descending">العائد السنوي ▼</th><th scope="col" tabindex="0" data-s="pay" class="">دورية الصرف</th><th scope="col" tabindex="0" data-s="yrs" class="">المدة (سنوات)</th><th scope="col" tabindex="0" data-s="min" class="">الحد الأدنى (ج.م)</th><th scope="col" tabindex="-1" data-s="src" class="nosort">المصدر</th></tr></thead><tbody>
+  <tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك الأهلي المصري|البلاتينية — عائد متغير|شهري" data-i="0" aria-label="قارن البنك الأهلي المصري البلاتينية — عائد متغير"><button class="star " data-f="certs|البنك الأهلي المصري|البلاتينية — عائد متغير|شهري" aria-pressed="false" aria-label="مفضلة البنك الأهلي المصري البلاتينية — عائد متغير">★</button></td>
+   <td data-l="البنك" class="">البنك الأهلي المصري</td><td data-l="الشهادة" class="">البلاتينية — عائد متغير</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك التجاري الدولي CIB|ثلاثية متغيرة العائد|شهري" data-i="3" aria-label="قارن البنك التجاري الدولي CIB ثلاثية متغيرة العائد"><button class="star " data-f="certs|البنك التجاري الدولي CIB|ثلاثية متغيرة العائد|شهري" aria-pressed="false" aria-label="مفضلة البنك التجاري الدولي CIB ثلاثية متغيرة العائد">★</button></td>
+   <td data-l="البنك" class="">البنك التجاري الدولي CIB</td><td data-l="الشهادة" class="">ثلاثية متغيرة العائد<br><span class="small">سارٍ منذ 2 نوفمبر 2026</span></td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/5432467" target="_blank" rel="noopener">البوابة نيوز — 7 نوفمبر 2026</a></span><br><span class="src">7 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك التجاري الدولي CIB|Everyday — عائد يومي متغير|يومي" data-i="4" aria-label="قارن البنك التجاري الدولي CIB Everyday — عائد يومي متغير"><button class="star " data-f="certs|البنك التجاري الدولي CIB|Everyday — عائد يومي متغير|يومي" aria-pressed="false" aria-label="مفضلة البنك التجاري الدولي CIB Everyday — عائد يومي متغير">★</button></td>
+   <td data-l="البنك" class="">البنك التجاري الدولي CIB</td><td data-l="الشهادة" class="">Everyday — عائد يومي متغير</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.25%</bdi></td><td data-l="دورية الصرف" class="">يومي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">—</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/5432467" target="_blank" rel="noopener">البوابة نيوز — 7 نوفمبر 2026</a></span><br><span class="src">7 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك مصر|شهادة متغيرة العائد|شهري" data-i="5" aria-label="قارن بنك مصر شهادة متغيرة العائد"><button class="star " data-f="certs|بنك مصر|شهادة متغيرة العائد|شهري" aria-pressed="false" aria-label="مفضلة بنك مصر شهادة متغيرة العائد">★</button></td>
+   <td data-l="البنك" class="">بنك مصر</td><td data-l="الشهادة" class="">شهادة متغيرة العائد</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.25%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3 / 4 / 5</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك مصر|يوماتي (مرتبطة بـ CONIA)|يومي" data-i="6" aria-label="قارن بنك مصر يوماتي (مرتبطة بـ CONIA)"><button class="star " data-f="certs|بنك مصر|يوماتي (مرتبطة بـ CONIA)|يومي" aria-pressed="false" aria-label="مفضلة بنك مصر يوماتي (مرتبطة بـ CONIA)">★</button></td>
+   <td data-l="البنك" class="">بنك مصر</td><td data-l="الشهادة" class="">يوماتي (مرتبطة بـ CONIA)</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.00%</bdi></td><td data-l="دورية الصرف" class="">يومي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|سمارت — عائد متغير بحد أدنى مضمون|شهري" data-i="20" aria-label="قارن QNB مصر سمارت — عائد متغير بحد أدنى مضمون"><button class="star " data-f="certs|QNB مصر|سمارت — عائد متغير بحد أدنى مضمون|شهري" aria-pressed="false" aria-label="مفضلة QNB مصر سمارت — عائد متغير بحد أدنى مضمون">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">سمارت — عائد متغير بحد أدنى مضمون</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">19.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">—</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://m.akhbarelyom.com/news/newdetails/4856743/1/بنك-QNB-مصر-يطرح-شهادة-سمارت-بعائد-متغير" target="_blank" rel="noopener">أخبار اليوم (QNB سمارت) — 27 يوليو 2026</a></span><br><span class="src">27 يوليو 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|التعمير والإسكان|الماسية بلس — عائد ثابت|سنوي" data-i="13" aria-label="قارن التعمير والإسكان الماسية بلس — عائد ثابت"><button class="star " data-f="certs|التعمير والإسكان|الماسية بلس — عائد ثابت|سنوي" aria-pressed="false" aria-label="مفضلة التعمير والإسكان الماسية بلس — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">التعمير والإسكان</td><td data-l="الشهادة" class="">الماسية بلس — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">19.00%</bdi></td><td data-l="دورية الصرف" class="">سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|الثلاثية — عائد ثابت|سنوي" data-i="12" aria-label="قارن QNB مصر الثلاثية — عائد ثابت"><button class="star " data-f="certs|QNB مصر|الثلاثية — عائد ثابت|سنوي" aria-pressed="false" aria-label="مفضلة QNB مصر الثلاثية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">الثلاثية — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.90%</bdi></td><td data-l="دورية الصرف" class="">سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">1,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202584" target="_blank" rel="noopener">بنكي (QNB) — 15 نوفمبر 2026</a></span><br><span class="src">16 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك الأهلي المصري|البلاتينية — عائد ثابت|ربع سنوي" data-i="2" aria-label="قارن البنك الأهلي المصري البلاتينية — عائد ثابت"><button class="star " data-f="certs|البنك الأهلي المصري|البلاتينية — عائد ثابت|ربع سنوي" aria-pressed="false" aria-label="مفضلة البنك الأهلي المصري البلاتينية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">البنك الأهلي المصري</td><td data-l="الشهادة" class="">البلاتينية — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.85%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك مصر|القمة — عائد ثابت|ربع سنوي" data-i="8" aria-label="قارن بنك مصر القمة — عائد ثابت"><button class="star " data-f="certs|بنك مصر|القمة — عائد ثابت|ربع سنوي" aria-pressed="false" aria-label="مفضلة بنك مصر القمة — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">بنك مصر</td><td data-l="الشهادة" class="">القمة — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.85%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202151" target="_blank" rel="noopener">بنكي — 8 نوفمبر 2026</a></span><br><span class="src">8 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|الثلاثية — عائد ثابت|نصف سنوي" data-i="11" aria-label="قارن QNB مصر الثلاثية — عائد ثابت"><button class="star " data-f="certs|QNB مصر|الثلاثية — عائد ثابت|نصف سنوي" aria-pressed="false" aria-label="مفضلة QNB مصر الثلاثية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">الثلاثية — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.85%</bdi></td><td data-l="دورية الصرف" class="">نصف سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">1,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202584" target="_blank" rel="noopener">بنكي (QNB) — 15 نوفمبر 2026</a></span><br><span class="src">16 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|الثلاثية — عائد ثابت|ربع سنوي" data-i="10" aria-label="قارن QNB مصر الثلاثية — عائد ثابت"><button class="star " data-f="certs|QNB مصر|الثلاثية — عائد ثابت|ربع سنوي" aria-pressed="false" aria-label="مفضلة QNB مصر الثلاثية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">الثلاثية — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.80%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">1,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202584" target="_blank" rel="noopener">بنكي (QNB) — 15 نوفمبر 2026</a></span><br><span class="src">16 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك الأهلي المصري|البلاتينية — عائد ثابت|شهري" data-i="1" aria-label="قارن البنك الأهلي المصري البلاتينية — عائد ثابت"><button class="star " data-f="certs|البنك الأهلي المصري|البلاتينية — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة البنك الأهلي المصري البلاتينية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">البنك الأهلي المصري</td><td data-l="الشهادة" class="">البلاتينية — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.75%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك مصر|القمة — عائد ثابت|شهري" data-i="7" aria-label="قارن بنك مصر القمة — عائد ثابت"><button class="star " data-f="certs|بنك مصر|القمة — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة بنك مصر القمة — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">بنك مصر</td><td data-l="الشهادة" class="">القمة — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.75%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202151" target="_blank" rel="noopener">بنكي — 8 نوفمبر 2026</a></span><br><span class="src">8 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|الثلاثية — عائد ثابت|شهري" data-i="9" aria-label="قارن QNB مصر الثلاثية — عائد ثابت"><button class="star " data-f="certs|QNB مصر|الثلاثية — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة QNB مصر الثلاثية — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">الثلاثية — عائد ثابت<br><span class="small">سارٍ منذ 16 نوفمبر 2026</span></td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.75%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">1,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://www.bankygate.com/202584" target="_blank" rel="noopener">بنكي (QNB) — 15 نوفمبر 2026</a></span><br><span class="src">16 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|التعمير والإسكان|الماسية بلس — عائد ثابت|شهري" data-i="14" aria-label="قارن التعمير والإسكان الماسية بلس — عائد ثابت"><button class="star " data-f="certs|التعمير والإسكان|الماسية بلس — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة التعمير والإسكان الماسية بلس — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">التعمير والإسكان</td><td data-l="الشهادة" class="">الماسية بلس — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.75%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|سنوي" data-i="17" aria-label="قارن بنك القاهرة بريمو Affluent — عائد ثابت"><button class="star " data-f="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|سنوي" aria-pressed="false" aria-label="مفضلة بنك القاهرة بريمو Affluent — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">بنك القاهرة</td><td data-l="الشهادة" class="">بريمو Affluent — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.50%</bdi></td><td data-l="دورية الصرف" class="">سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://banker.news/148233" target="_blank" rel="noopener">بانكر نيوز (بنك القاهرة) — 12 أغسطس 2026</a></span><br><span class="src">12 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك قناة السويس|كلاسيك|ربع سنوي" data-i="15" aria-label="قارن بنك قناة السويس كلاسيك"><button class="star " data-f="certs|بنك قناة السويس|كلاسيك|ربع سنوي" aria-pressed="false" aria-label="مفضلة بنك قناة السويس كلاسيك">★</button></td>
+   <td data-l="البنك" class="">بنك قناة السويس</td><td data-l="الشهادة" class="">كلاسيك</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.10%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك قناة السويس|كلاسيك|شهري" data-i="16" aria-label="قارن بنك قناة السويس كلاسيك"><button class="star " data-f="certs|بنك قناة السويس|كلاسيك|شهري" aria-pressed="false" aria-label="مفضلة بنك قناة السويس كلاسيك">★</button></td>
+   <td data-l="البنك" class="">بنك قناة السويس</td><td data-l="الشهادة" class="">كلاسيك</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">18.00%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|ربع سنوي" data-i="18" aria-label="قارن بنك القاهرة بريمو Affluent — عائد ثابت"><button class="star " data-f="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|ربع سنوي" aria-pressed="false" aria-label="مفضلة بنك القاهرة بريمو Affluent — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">بنك القاهرة</td><td data-l="الشهادة" class="">بريمو Affluent — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">17.50%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://banker.news/148233" target="_blank" rel="noopener">بانكر نيوز (بنك القاهرة) — 12 أغسطس 2026</a></span><br><span class="src">12 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|شهري" data-i="19" aria-label="قارن بنك القاهرة بريمو Affluent — عائد ثابت"><button class="star " data-f="certs|بنك القاهرة|بريمو Affluent — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة بنك القاهرة بريمو Affluent — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">بنك القاهرة</td><td data-l="الشهادة" class="">بريمو Affluent — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">17.25%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://banker.news/148233" target="_blank" rel="noopener">بانكر نيوز (بنك القاهرة) — 12 أغسطس 2026</a></span><br><span class="src">12 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|أوائل QNB — عائد ثابت|سنوي" data-i="21" aria-label="قارن QNB مصر أوائل QNB — عائد ثابت"><button class="star " data-f="certs|QNB مصر|أوائل QNB — عائد ثابت|سنوي" aria-pressed="false" aria-label="مفضلة QNB مصر أوائل QNB — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">أوائل QNB — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">17.25%</bdi></td><td data-l="دورية الصرف" class="">سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/4689086" target="_blank" rel="noopener">البوابة نيوز (QNB أوائل) — 4 أغسطس 2026</a></span><br><span class="src">4 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|بنك الإسكندرية|أليكس ستار بلس|شهري" data-i="24" aria-label="قارن بنك الإسكندرية أليكس ستار بلس"><button class="star " data-f="certs|بنك الإسكندرية|أليكس ستار بلس|شهري" aria-pressed="false" aria-label="مفضلة بنك الإسكندرية أليكس ستار بلس">★</button></td>
+   <td data-l="البنك" class="">بنك الإسكندرية</td><td data-l="الشهادة" class="">أليكس ستار بلس</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">16.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">1,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://al-ain.com/article/highest-return-savings-certificates-egypt-2026" target="_blank" rel="noopener">العين الإخبارية — يناير 2026</a></span><br><span class="src">يناير 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|أوائل QNB — عائد ثابت|ربع سنوي" data-i="22" aria-label="قارن QNB مصر أوائل QNB — عائد ثابت"><button class="star " data-f="certs|QNB مصر|أوائل QNB — عائد ثابت|ربع سنوي" aria-pressed="false" aria-label="مفضلة QNB مصر أوائل QNB — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">أوائل QNB — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">16.25%</bdi></td><td data-l="دورية الصرف" class="">ربع سنوي</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/4689086" target="_blank" rel="noopener">البوابة نيوز (QNB أوائل) — 4 أغسطس 2026</a></span><br><span class="src">4 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|QNB مصر|أوائل QNB — عائد ثابت|شهري" data-i="23" aria-label="قارن QNB مصر أوائل QNB — عائد ثابت"><button class="star " data-f="certs|QNB مصر|أوائل QNB — عائد ثابت|شهري" aria-pressed="false" aria-label="مفضلة QNB مصر أوائل QNB — عائد ثابت">★</button></td>
+   <td data-l="البنك" class="">QNB مصر</td><td data-l="الشهادة" class="">أوائل QNB — عائد ثابت</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">16.00%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/4689086" target="_blank" rel="noopener">البوابة نيوز (QNB أوائل) — 4 أغسطس 2026</a></span><br><span class="src">4 أغسطس 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|HSBC مصر|شهادة ثلاثية ثابتة|شهري" data-i="25" aria-label="قارن HSBC مصر شهادة ثلاثية ثابتة"><button class="star " data-f="certs|HSBC مصر|شهادة ثلاثية ثابتة|شهري" aria-pressed="false" aria-label="مفضلة HSBC مصر شهادة ثلاثية ثابتة">★</button></td>
+   <td data-l="البنك" class="">HSBC مصر</td><td data-l="الشهادة" class="">شهادة ثلاثية ثابتة</td><td data-l="النوع" class=""><span class="pill gray">ثابت</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">16.00%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class=""><bdi dir="ltr">10,000</bdi></td><td data-l="المصدر" class=""><span class="src"><a href="https://al-ain.com/article/highest-return-savings-certificates-egypt-2026" target="_blank" rel="noopener">العين الإخبارية — يناير 2026</a></span><br><span class="src">يناير 2026</span> <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span></td></tr>
+  </tbody></table></div></main>
+<footer class="wrap">
+  بسمعلكم أداة مقارنة معلوماتية فقط وليست عرضًا أو نصيحة مالية. الأرقام مجمّعة من مصادر عامة (صحافة مصرفية ومواقع مقارنة) وليست من واجهات رسمية للبنوك، وقد تتغير في أي وقت؛ تأكد دائمًا من البنك قبل أي قرار. وسم «غير مباشر» يعني آخر قيمة معروفة مع مصدرها وتاريخها.
+</footer>
+<div id="toast" class="toast hide" role="status" aria-live="polite"></div>
+
+<script>
+/* ====================== المصادر ====================== */
+const S={
+  bk18:{n:"بانكر نيوز — 18 نوفمبر 2026",u:"https://www.banker.news/161376"},
+  bw7:{n:"البوابة نيوز — 7 نوفمبر 2026",u:"https://www.albawabhnews.com/5432467"},
+  bg8:{n:"بنكي — 8 نوفمبر 2026",u:"https://www.bankygate.com/202151"},
+  bgQ:{n:"بنكي (QNB) — 15 نوفمبر 2026",u:"https://www.bankygate.com/202584"},
+  bgL:{n:"بنكي (قروض)",u:"https://www.bankygate.com/products/loans"},
+  bgC:{n:"بنكي (بطاقات)",u:"https://www.bankygate.com/products/cards?Tier=classic"},
+  bk16:{n:"بانكر نيوز — 16 نوفمبر 2026",u:"https://www.banker.news/161139"},
+  bkCai:{n:"بانكر نيوز (بنك القاهرة) — 12 أغسطس 2026",u:"https://banker.news/148233"},
+  awQ:{n:"البوابة نيوز (QNB أوائل) — 4 أغسطس 2026",u:"https://www.albawabhnews.com/4689086"},
+  akQ:{n:"أخبار اليوم (QNB سمارت) — 27 يوليو 2026",u:"https://m.akhbarelyom.com/news/newdetails/4856743/1/بنك-QNB-مصر-يطرح-شهادة-سمارت-بعائد-متغير"},
+  alJan:{n:"العين الإخبارية — يناير 2026",u:"https://al-ain.com/article/highest-return-savings-certificates-egypt-2026"},
+  aw19:{n:"أموال الغد — 19 يوليو 2026",u:"https://amwalalghad.com/2026/07/19/%D8%A8%D8%B9%D8%A7%D8%A6%D8%AF-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89-18-%D8%B3%D9%86%D9%88%D9%8A%D9%8B%D8%A7-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%A3%D8%B9%D9%84%D9%89-%D9%81%D9%88%D8%A7%D8%A6/"},
+  bkL:{n:"بانكر نيوز — حسابات (2026)",u:"https://www.banker.news/list/56/%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A8%D9%86%D9%83%D9%8A%D8%A9?page=1"},
+  alm:{n:"المال — أفضل حساب توفير 2026",u:"https://almaal.org/أفضل-حساب-توفير-في-مصر-2026-مقارنة-العوائد"},
+  msr:{n:"مصراوي — 29 أكتوبر 2026",u:"https://www.masrawy.com/news/news-banking/details/2026/10/29/3070691"},
+  cnbc:{n:"CNBC عربية — 29 أكتوبر 2026",u:"https://www.cnbcarabia.com/158954/2026/29/10/المركزي-المصري-يفاجئ-الأسواق-ويرفع-أسعار-الفائدة-100-نقطة-أساس"},
+  ar212:{n:"العربية — 12 فبراير 2026",u:"https://www.alarabiya.net/aswaq/economy/2026/02/12/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%AE%D9%81%D8%B6-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-100-%D9%86%D9%82%D8%B7%D8%A9-%D8%A7%D8%B3%D8%A7%D8%B3"},
+  ar25:{n:"العربية — 25 ديسمبر 2025",u:"https://www.alarabiya.net/aswaq/economy/2025/12/25/المركزي-المصري-يخفض-سعر-الفائدة-بواقع-100-نقطة-اساس"},
+  ak9:{n:"أخبار اليوم — 9 يوليو 2026",u:"https://m.akhbarelyom.com/news/newdetails/4848886/1/%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-"},
+  alj521:{n:"الجزيرة — 21 مايو 2026",u:"https://www.aljazeera.net/ebusiness/2026/5/21/%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d9%8a%d8%ab%d8%a8%d8%aa-%d8%a7%d9%84%d9%81%d8%a7%d8%a6%d8%af%d8%a9-%d9%88%d8%b3%d8%b7-%d8%b6%d8%ba%d9%88%d8%b7"},
+  ar42:{n:"العربية — 2 أبريل 2026",u:"https://www.alarabiya.net/aswaq/economy/2026/04/02/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D9%86%D9%87%D9%8A-%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D9%82%D8%AF%D9%8A-%D9%88%D9%8A%D8%AB%D8%A8%D8%AA-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9"},
+  bgT:{n:"بنكي — شريط الأسعار (لقطات بتواريخ مختلفة)",u:"https://www.bankygate.com/products/loans"}
+};
+const CUTOFF="2026-10-29"; // تاريخ قرار المركزي: أي رقم قبله قد تغيّر
+
+/* ====================== بيانات المنتجات (لكل صف مصدر وتاريخ) ====================== */
+const certs=[
+ {bank:"البنك الأهلي المصري",name:"البلاتينية — عائد متغير",kind:"متغير",rate:20.5,pay:"شهري",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"البنك الأهلي المصري",name:"البلاتينية — عائد ثابت",kind:"ثابت",rate:18.75,pay:"شهري",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"البنك الأهلي المصري",name:"البلاتينية — عائد ثابت",kind:"ثابت",rate:18.85,pay:"ربع سنوي",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"البنك التجاري الدولي CIB",name:"ثلاثية متغيرة العائد",kind:"متغير",rate:20.5,pay:"شهري",yrs:"3",min:null,src:"bw7",date:"2026-11-07",note:"سارٍ منذ 2 نوفمبر 2026"},
+ {bank:"البنك التجاري الدولي CIB",name:"Everyday — عائد يومي متغير",kind:"متغير",rate:20.25,pay:"يومي",yrs:"—",min:null,src:"bw7",date:"2026-11-07"},
+ {bank:"بنك مصر",name:"شهادة متغيرة العائد",kind:"متغير",rate:20.25,pay:"شهري",yrs:"3 / 4 / 5",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"بنك مصر",name:"يوماتي (مرتبطة بـ CONIA)",kind:"متغير",rate:20,pay:"يومي",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"بنك مصر",name:"القمة — عائد ثابت",kind:"ثابت",rate:18.75,pay:"شهري",yrs:"3",min:null,src:"bg8",date:"2026-11-08"},
+ {bank:"بنك مصر",name:"القمة — عائد ثابت",kind:"ثابت",rate:18.85,pay:"ربع سنوي",yrs:"3",min:null,src:"bg8",date:"2026-11-08"},
+ {bank:"QNB مصر",name:"الثلاثية — عائد ثابت",kind:"ثابت",rate:18.75,pay:"شهري",yrs:"3",min:1000,src:"bgQ",date:"2026-11-16",note:"سارٍ منذ 16 نوفمبر 2026"},
+ {bank:"QNB مصر",name:"الثلاثية — عائد ثابت",kind:"ثابت",rate:18.8,pay:"ربع سنوي",yrs:"3",min:1000,src:"bgQ",date:"2026-11-16"},
+ {bank:"QNB مصر",name:"الثلاثية — عائد ثابت",kind:"ثابت",rate:18.85,pay:"نصف سنوي",yrs:"3",min:1000,src:"bgQ",date:"2026-11-16"},
+ {bank:"QNB مصر",name:"الثلاثية — عائد ثابت",kind:"ثابت",rate:18.9,pay:"سنوي",yrs:"3",min:1000,src:"bgQ",date:"2026-11-16"},
+ {bank:"التعمير والإسكان",name:"الماسية بلس — عائد ثابت",kind:"ثابت",rate:19,pay:"سنوي",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"التعمير والإسكان",name:"الماسية بلس — عائد ثابت",kind:"ثابت",rate:18.75,pay:"شهري",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"بنك قناة السويس",name:"كلاسيك",kind:"ثابت",rate:18.1,pay:"ربع سنوي",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ {bank:"بنك قناة السويس",name:"كلاسيك",kind:"ثابت",rate:18,pay:"شهري",yrs:"3",min:null,src:"bk18",date:"2026-11-18"},
+ /* أرقام أقدم (قبل رفع 29 أكتوبر) لبنوك لم نجد لها تحديثًا بعد القرار */
+ {bank:"بنك القاهرة",name:"بريمو Affluent — عائد ثابت",kind:"ثابت",rate:18.5,pay:"سنوي",yrs:"3",min:null,src:"bkCai",date:"2026-08-12"},
+ {bank:"بنك القاهرة",name:"بريمو Affluent — عائد ثابت",kind:"ثابت",rate:17.5,pay:"ربع سنوي",yrs:"3",min:null,src:"bkCai",date:"2026-08-12"},
+ {bank:"بنك القاهرة",name:"بريمو Affluent — عائد ثابت",kind:"ثابت",rate:17.25,pay:"شهري",yrs:"3",min:null,src:"bkCai",date:"2026-08-12"},
+ {bank:"QNB مصر",name:"سمارت — عائد متغير بحد أدنى مضمون",kind:"متغير",rate:19.5,pay:"شهري",yrs:"—",min:null,src:"akQ",date:"2026-07-27"},
+ {bank:"QNB مصر",name:"أوائل QNB — عائد ثابت",kind:"ثابت",rate:17.25,pay:"سنوي",yrs:"3",min:null,src:"awQ",date:"2026-08-04"},
+ {bank:"QNB مصر",name:"أوائل QNB — عائد ثابت",kind:"ثابت",rate:16.25,pay:"ربع سنوي",yrs:"3",min:null,src:"awQ",date:"2026-08-04"},
+ {bank:"QNB مصر",name:"أوائل QNB — عائد ثابت",kind:"ثابت",rate:16,pay:"شهري",yrs:"3",min:null,src:"awQ",date:"2026-08-04"},
+ {bank:"بنك الإسكندرية",name:"أليكس ستار بلس",kind:"ثابت",rate:16.5,pay:"شهري",yrs:"3",min:1000,src:"alJan",date:"2026-01"},
+ {bank:"HSBC مصر",name:"شهادة ثلاثية ثابتة",kind:"ثابت",rate:16,pay:"شهري",yrs:"3",min:10000,src:"alJan",date:"2026-01"}
+];
+const accts=[
+ {bank:"البنك التجاري الدولي CIB",name:"Everyday Savers — شريحة Prime (من 10 آلاف)",kind:"توفير",rate:2,fee:"—",src:"aw19",date:"2026-07-19"},
+ {bank:"البنك التجاري الدولي CIB",name:"Everyday Savers — شريحة Plus (من 100 ألف)",kind:"توفير",rate:6,fee:"—",src:"aw19",date:"2026-07-19"},
+ {bank:"البنك التجاري الدولي CIB",name:"Everyday Savers — شريحة Wealth (من 500 ألف)",kind:"توفير",rate:9,fee:"—",src:"aw19",date:"2026-07-19"},
+ {bank:"البنك التجاري الدولي CIB",name:"Everyday Savers — شريحة Exclusive",kind:"توفير",rate:9.5,fee:"—",src:"aw19",date:"2026-07-19"},
+ {bank:"بنك مصر",name:"حسابات التوفير — الشرائح الكبرى (حتى)",kind:"توفير",rate:17.5,fee:"—",src:"bkL",date:"2026-05-24"},
+ {bank:"بنك القاهرة",name:"حساب «ثروة» الجاري (حتى، صرف شهري)",kind:"جاري",rate:16.25,fee:"—",src:"bkL",date:"2026-06-25"},
+ {bank:"البنك الأهلي المصري",name:"حساب توفير المعاش (صرف شهري)",kind:"توفير",rate:11.5,fee:"—",src:"bkL",date:"2026-07-07"},
+ {bank:"البنك التجاري الدولي CIB",name:"WellSavers — حد أدنى لاستحقاق العائد 500 ألف",kind:"توفير",rate:null,fee:"فتح 1,000 ج.م + اشتراك شهري 250 ج.م",src:"alm",date:"2026-07-14"},
+ {bank:"البنك التجاري الدولي CIB",name:"الحساب الجاري الكلاسيك",kind:"جاري",rate:null,fee:"رسوم فتح الحساب 150 ج.م",src:"bkL",date:"2026-07-04"}
+];
+const loans=[
+ {bank:"بنك الإسكندرية",name:"تمويل الأطباء",rate:22,rl:"22%",max:2000000,ten:"حتى 10 أشهر",fee:"—",src:"bgL",date:"2026-11-26"},
+ {bank:"بنك القاهرة",name:"قرض التعليم",rate:29,rl:"29% متناقص",max:300000,ten:"حتى سنة",fee:"تأمين على الحياة مشمول",src:"bgL",date:"2026-10-22"},
+ {bank:"بنك القاهرة",name:"قرض الأطباء (العاملين بالمستشفيات)",rate:25,rl:"25% متناقص",max:1000000,ten:"حتى 6 سنوات",fee:"تأمين على الحياة مشمول",src:"bgL",date:"2026-10-22"},
+ {bank:"FAB مصر / أبوظبي الإسلامي",name:"تمويل بضمان العقار",rate:23,rl:"23%",max:2000000,ten:"حتى 7 سنوات",fee:"مصاريف إدارية حتى 2% (البنك غير محسوم في المصدر)",src:"bgL",date:"2026-10-21"},
+ {bank:"FAB مصر",name:"قرض الأطباء",rate:20.5,rl:"20.5%",max:2000000,ten:"حتى 6 سنوات",fee:"—",src:"bgL",date:"2026-09-22"},
+ {bank:"البنك الأهلي المصري",name:"قرض الأطباء",rate:23,rl:"23%",max:2000000,ten:"حتى 7 سنوات",fee:"مصاريف إدارية دورية وعمولة سداد مبكر (القيم غير معلنة)",src:"bgL",date:"2026-10-24"},
+ {bank:"البنك الأهلي المصري",name:"قرض أصحاب المعاشات",rate:20.5,rl:"20.5%",max:1000000,ten:"حتى 10 سنوات",fee:"عمولة سداد مبكر 5–7% (نقدًا)",src:"bgL",date:"2026-10-24"},
+ {bank:"البنك الأهلي المصري",name:"قرض شخصي — المهن الحرة",rate:22,rl:"22 – 22.25%",max:1500000,ten:"حتى 7 سنوات",fee:"—",src:"bgL",date:"2026-10-24"},
+ {bank:"المصرف العربي الدولي ABC",name:"قرض الأطباء",rate:21.5,rl:"21.5%",max:1500000,ten:"حتى 7 سنوات",fee:"تأمين مجاني",src:"bgL",date:"2026-10-24"},
+ {bank:"المصرف العربي الدولي ABC",name:"التمويل الشخصي (5 ملايين مع تحويل راتب، مليونان بدونه)",rate:21.5,rl:"21.5%",max:5000000,ten:"حتى 12 سنة (7 بدون تحويل راتب)",fee:"تأمين مجاني",src:"bgL",date:"2026-10-24"},
+ {bank:"العربي الأفريقي الدولي",name:"قرض الموظفين",rate:28.5,rl:"28.5%",max:5000000,ten:"حتى 12 سنة",fee:"حد أدنى 15 ألف، حسب فئة جهة العمل",src:"bgL",date:"2026-10-24"},
+ {bank:"البنك التجاري الدولي CIB",name:"عرض تمويل شخصي بدون ضمانات ومصاريف إدارية",rate:null,rl:"غير معلن",max:13500000,ten:"حتى 8 سنوات",fee:"عرض أُعلن سبتمبر 2026 وربما انتهى",src:"bk16",date:"2026-11-16",expired:1},
+ {bank:"بنك الإمارات دبي الوطني",name:"تمويل شخصي لسكان الجونة (عرض)",rate:null,rl:"تفضيلي (غير معلن)",max:5000000,ten:"حتى 12 سنة",fee:"إعفاء من المصاريف الإدارية + كاش باك حتى 2.5% (سقف 100 ألف) للتمويل من 250 ألف، حتى 30 ديسمبر 2026",src:"bk16",date:"2026-11-16"}
+];
+const cards=[
+ {bank:"بنك مصر",name:"ماستركارد كلاسيك (كنانة)",fee:250,eff:42.58,cash:"لا يوجد",grace:"—",src:"bgC",date:"2026-11-16"},
+ {bank:"بنك مصر",name:"بطاقة قسطها",fee:75,eff:42.58,cash:"لا يوجد",grace:"56 يومًا",src:"bgC",date:"2026-10-26"},
+ {bank:"بنك مصر",name:"بطاقة العربي الائتمانية",fee:50,eff:60.1,cash:"لا يوجد",grace:"—",src:"bgC",date:"2026-10-26"},
+ {bank:"العربي الأفريقي الدولي",name:"Mastercard Titanium",fee:400,eff:34.33,cash:"لا يوجد",grace:"45 يومًا",src:"bgC",date:"2026-10-28"},
+ {bank:"العربي الأفريقي الدولي",name:"LALIGA Platinum",fee:1000,eff:34.33,cash:"كاش باك 5%",grace:"57 يومًا",src:"bgC",date:"2026-10-28"},
+ {bank:"العربي الأفريقي الدولي",name:"Visa Travel Mate",fee:5000,eff:34.33,cash:"لا يوجد",grace:"57 يومًا",src:"bgC",date:"2026-10-28"},
+ {bank:"العربي الأفريقي الدولي",name:"بطاقة التسوق عبر الإنترنت",fee:150,eff:null,cash:"لا يوجد",grace:"—",src:"bgC",date:"2026-10-28"},
+ {bank:"بنك أبوظبي التجاري مصر",name:"Visa Masry Cashback",fee:750,eff:101.22,cash:"كاش باك 5%",grace:"57 يومًا",src:"bgC",date:"2026-11-15"},
+ {bank:"بنك القاهرة",name:"Mastercard Gold",fee:300,eff:65.73,cash:"نقاط (نقطة لكل عملية شراء)",grace:"55 يومًا",src:"bgC",date:"2026-10-26"},
+ {bank:"بنك القاهرة",name:"Visa Silver",fee:250,eff:60.1,cash:"لا يوجد",grace:"55 يومًا",src:"bgC",date:"2026-10-26"},
+ {bank:"أبوظبي الإسلامي",name:"Classic Cashback",fee:350,eff:79.38,cash:"كاش باك 0.5%",grace:"—",src:"bgC",date:"2026-10-26"},
+ {bank:"بنك البركة مصر",name:"البطاقة الكلاسيكية",fee:250,eff:69.59,cash:"لا يوجد",grace:"55 يومًا",src:"bgC",date:"2026-10-24"}
+];
+const CANON=[[/ \/ /,null],[/CIB|التجاري الدولي/,"CIB"],[/الأهلي المصري/,"البنك الأهلي المصري"],[/^بنك مصر$/,"بنك مصر"],[/QNB/,"QNB مصر"],[/القاهرة/,"بنك القاهرة"],[/الإسكندرية/,"بنك الإسكندرية"],[/HSBC/,"HSBC مصر"],[/التعمير/,"التعمير والإسكان"],[/قناة السويس/,"بنك قناة السويس"],[/العربي الأفريقي/,"العربي الأفريقي الدولي"],[/ABC|المصرف العربي الدولي/,"المصرف العربي الدولي ABC"],[/أبوظبي التجاري/,"بنك أبوظبي التجاري"],[/أبوظبي الإسلامي/,"أبوظبي الإسلامي"],[/البركة/,"بنك البركة"],[/FAB/,"FAB مصر"],[/الإمارات دبي/,"الإمارات دبي الوطني"]];
+const canon=n=>{for(const [re,c] of CANON){if(re.test(n))return c||n}return n};
+[certs,accts,loans,cards].forEach(a=>a.forEach(r=>{r.cb=canon(r.bank);r.old=r.date<CUTOFF}));
+
+/* ====================== أسعار السوق (آخر قيمة معروفة) + سجل الأسعار ====================== */
+const fx0=[
+ {k:"USD",n:"دولار أمريكي",buy:54.77,sell:54.91,chg:"+0.60 (+1.11%)"},
+ {k:"EUR",n:"يورو",buy:60.09,sell:60.25,chg:"+0.75 (+1.25%)"},
+ {k:"GBP",n:"جنيه إسترليني",buy:71.74,sell:71.97,chg:"+0.85 (+1.20%)"},
+ {k:"SAR",n:"ريال سعودي",buy:14.60,sell:14.64,chg:"+0.17 (+1.14%)"},
+ {k:"AED",n:"درهم إماراتي",buy:14.91,sell:14.95,chg:"+0.16 (+1.10%)"},
+ {k:"KWD",n:"دينار كويتي",buy:177.28,sell:177.79,chg:"+2.06 (+1.17%)"}
+];
+const gold0=[
+ {k:"G24",n:"عيار 24",p:6485,chg:"+35"},{k:"G21",n:"عيار 21",p:5675,chg:"+30"},{k:"G18",n:"عيار 18",p:4865,chg:"+25"},
+ {k:"GP",n:"الجنيه الذهب (8 جم عيار 21)",p:45400,chg:"+240"},{k:"OZ",n:"الأونصة (بالجنيه)",p:201730,chg:"+1,070"}
+];
+const MKT_DATE="2026-11-26";
+/* نقاط تاريخية من لقطات شريط أسعار بنكي (سعر البيع للعملات) — تواريخ متفرقة وليست سلسلة يومية كاملة */
+const HIST={
+ USD:["دولار — بيع",[["2026-10-29",56.12],["2026-11-02",55.51],["2026-11-03",55.42],["2026-11-04",54.77],["2026-11-05",54.01],["2026-11-12",53.50],["2026-11-26",54.91]]],
+ EUR:["يورو — بيع",[["2026-10-29",62.58],["2026-11-02",62.22],["2026-11-03",61.97],["2026-11-04",61.64],["2026-11-05",60.61],["2026-11-12",59.35],["2026-11-26",60.25]]],
+ GBP:["إسترليني — بيع",[["2026-10-29",74.78],["2026-11-02",74.45],["2026-11-03",74.34],["2026-11-04",73.86],["2026-11-05",72.72],["2026-11-12",71.01],["2026-11-26",71.97]]],
+ G24:["ذهب عيار 24",[["2026-11-12",6810],["2026-11-26",6485]]],
+ G21:["ذهب عيار 21",[["2026-11-12",5960],["2026-11-26",5675]]],
+ G18:["ذهب عيار 18",[["2026-11-12",5110],["2026-11-26",4865]]],
+ GP:["الجنيه الذهب",[["2026-11-12",47680],["2026-11-26",45400]]]
+};
+const cbe={dep:20,lend:21,main:20.5,disc:20.5,date:"2026-10-29"};
+const CBEH={dep:[["2025-12-25",20],["2026-02-12",19],["2026-10-29",20],["2026-11-28",20]],lend:[["2025-12-25",21],["2026-02-12",20],["2026-10-29",21],["2026-11-28",21]]};
+const timeline=[
+ {d:"29 أكتوبر 2026",t:"رفع 100 نقطة أساس",x:"الإيداع 20% · الإقراض 21% · العملية الرئيسية 20.5% · الائتمان والخصم 20.5% — أول رفع منذ مارس 2024.",c:"up",s:"msr"},
+ {d:"24 سبتمبر 2026",t:"تثبيت الفائدة",x:"ضمن خمسة اجتماعات متتالية تثبيتًا (2 أبريل، 21 مايو، 9 يوليو، 20 أغسطس، 24 سبتمبر).",c:"hold",s:"bw7"},
+ {d:"9 يوليو 2026",t:"تثبيت الفائدة",x:"الإبقاء على 19% للإيداع و20% للإقراض.",c:"hold",s:"ak9"},
+ {d:"21 مايو 2026",t:"تثبيت الفائدة",x:"وسط ضغوط إقليمية ومخاوف من عودة التضخم.",c:"hold",s:"alj521"},
+ {d:"2 أبريل 2026",t:"تثبيت الفائدة",x:"خفض توقعات النمو لـ 4.9% للعام المالي 2025/2026.",c:"hold",s:"ar42"},
+ {d:"12 فبراير 2026",t:"خفض 100 نقطة أساس",x:"الإيداع 19% · الإقراض 20% · العملية الرئيسية 19.5% · الائتمان والخصم 19.5%.",c:"down",s:"ar212"},
+ {d:"25 ديسمبر 2025",t:"خفض 100 نقطة أساس",x:"الإيداع 20% · الإقراض 21% · العملية الرئيسية 20.5%.",c:"down",s:"ar25"}
+];
+const news=[
+ {d:"2026-11-16",t:"QNB مصر يرفع عائد الشهادة الثلاثية الثابتة حتى 18.90% سنويًا اعتبارًا من 16 نوفمبر",s:"bgQ"},
+ {d:"2026-11-08",t:"الأهلي ومصر والتعمير وقناة السويس والكويت الوطني ترفع عوائد الشهادات الثلاثية الثابتة (حتى 19.25%) اعتبارًا من 8 نوفمبر",s:"bg8"},
+ {d:"2026-11-07",t:"CIB يرفع عائد الشهادات متغيرة العائد إلى 20.5% شهريًا و20.25% يوميًا اعتبارًا من 2 نوفمبر",s:"bw7"},
+ {d:"2026-10-29",t:"المركزي المصري يفاجئ الأسواق برفع الفائدة 100 نقطة أساس",s:"cnbc"},
+ {d:"2026-10-29",t:"التضخم السنوي في سبتمبر 13.9% (العام) و14.1% (الأساسي)؛ الشهري 1.3% و0.8%. المستهدف 7% ± 2 نقطة",s:"msr"}
+];
+
+/* ====================== أدوات ====================== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
+const ltr=s=>`<bdi dir="ltr">${esc(s)}</bdi>`;
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt0=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:0});
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const dAr=iso=>{const p=iso.split("-").map(Number);return p.length<3?MONTHS[p[1]-1]+" "+p[0]:p[2]+" "+MONTHS[p[1]-1]+" "+p[0]};
+const dShort=ms=>{const d=new Date(ms);return d.getUTCDate()+" "+MONTHS[d.getUTCMonth()].slice(0,4)};
+const tms=iso=>Date.parse(iso.length<=7?iso+"-15":iso)+0;
+let storeOK=true;
+const store={get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){storeOK=false;return def}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storeOK=false}}};
+const srcLink=k=>`<span class="src"><a href="${esc(safeUrl(S[k].u))}" target="_blank" rel="noopener">${esc(S[k].n)}</a></span>`;
+let toastT;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),7000)}
+
+/* ====================== الحالة ====================== */
+const st={tab:"banks",sub:"certs",q:"",bank:"",f1:"",f2:"",
+  sort:{certs:["rate",-1],accts:["rate",-1],loans:["rate",1],cards:["fee",1]},
+  favs:store.get("bsm_favs",[]),cmp:[],alerts:store.get("bsm_alerts",[]),
+  live:{ok:false,at:null,from:"",fx:{},gold:{}},src:{},liveHist:[],next:60,duel:["البنك الأهلي المصري","بنك مصر"],chartK:"USD"};
+
+const TYPES={
+ certs:{label:"شهادات الادخار",rows:certs,fl:[["النوع","kind"],["الدورية","pay"]],
+  cols:[["bank","البنك"],["name","الشهادة"],["kind","النوع"],["rate","العائد السنوي"],["pay","دورية الصرف"],["yrs","المدة (سنوات)"],["min","الحد الأدنى (ج.م)"],["src","المصدر"]]},
+ accts:{label:"الحسابات",rows:accts,fl:[["النوع","kind"]],
+  cols:[["bank","البنك"],["name","الحساب"],["kind","النوع"],["rate","العائد السنوي"],["fee","الرسوم"],["src","المصدر"]]},
+ loans:{label:"القروض الشخصية",rows:loans,fl:[],
+  cols:[["bank","البنك"],["name","المنتج"],["rate","الفائدة"],["max","الحد الأقصى (ج.م)"],["ten","المدة"],["fee","الرسوم والملاحظات"],["src","المصدر"]]},
+ cards:{label:"بطاقات الائتمان",rows:cards,fl:[["المكافآت","cash"]],
+  cols:[["bank","البنك"],["name","البطاقة"],["fee","الرسوم السنوية (ج.م)"],["eff","الفائدة الفعلية السنوية"],["cash","المكافآت"],["grace","فترة السماح"],["src","المصدر"]]}
+};
+// ثبات المعرّف: لا يدخل فيه السعر حتى لا تضيع المفضلة عند تغيّر الأرقام
+const rid=(t,r)=>[t,r.bank,r.name,r.pay||""].join("|");
+
+/* ====================== الجلب الحي: عدة مصادر + حالة كل مصدر ====================== */
+const blocked=[];
+document.addEventListener("securitypolicyviolation",e=>{blocked.push(e.blockedURI||"")});
+const up=o=>{if(!o)return null;const r={};for(const k in o)r[k.toUpperCase()]=o[k];return r};
+const LIVE=[
+ {id:"erapi",n:"open.er-api.com",url:"https://open.er-api.com/v6/latest/USD",get:j=>j&&j.rates},
+ {id:"jsd",n:"currency-api عبر jsDelivr",url:"https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",get:j=>up(j&&j.usd)},
+ {id:"pgs",n:"currency-api عبر pages.dev",url:"https://latest.currency-api.pages.dev/v1/currencies/usd.json",get:j=>up(j&&j.usd)},
+ {id:"gold",n:"gold-api.com (ذهب XAU)",url:"https://api.gold-api.com/price/XAU",gold:true,get:j=>j&&j.price}
+];
+async function pull(s){
+  const t0=performance.now(),rec={at:new Date(),state:"fail",ms:0,msg:"",val:null};
+  try{
+    const c=new AbortController(),to=setTimeout(()=>c.abort(),7000);
+    const r=await fetch(s.url,{cache:"no-store",signal:c.signal});clearTimeout(to);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const v=s.get(await r.json());
+    if(s.gold){if(!(v>0))throw new Error("لا يوجد سعر")}else if(!v||!(v.EGP>0))throw new Error("لا يوجد سعر الجنيه");
+    rec.val=v;rec.state="ok";
+  }catch(e){
+    await new Promise(r=>setTimeout(r,60));
+    const origin=s.url.split("/").slice(0,3).join("/");
+    const csp=blocked.some(b=>b&&(b.startsWith(origin)||s.url.startsWith(b)));
+    rec.state=csp?"csp":"fail";
+    rec.msg=csp?"محجوب بسياسة أمان الصفحة (CSP)":(e&&e.name==="AbortError"?"انتهت المهلة":(e&&e.message)||"فشل الاتصال");
+  }
+  rec.ms=Math.round(performance.now()-t0);st.src[s.id]=rec;return rec;
+}
+async function refreshMarkets(){
+  const res=await Promise.all(LIVE.map(pull));
+  let fxSrc=null,R=null;
+  LIVE.forEach((s,i)=>{if(!fxSrc&&!s.gold&&res[i].state==="ok"){fxSrc=s;R=res[i].val}});
+  if(R&&Math.abs(R.EGP/fx0[0].sell-1)>0.25){st.src[fxSrc.id].state="warn";st.src[fxSrc.id].msg="القيمة بعيدة جدًا عن آخر سعر معروف — تم تجاهلها";fxSrc=null;R=null}
+  if(R){
+    const egp=R.EGP,fx={USD:egp};["EUR","GBP","SAR","AED","KWD"].forEach(c=>{if(R[c])fx[c]=egp/R[c]});
+    let oz=null;if(R.XAU)oz=1/R.XAU;if(!oz&&res[3].state==="ok")oz=res[3].val;
+    const gold={};if(oz){const g24=oz*egp/31.1035;gold.G24=g24;gold.G21=g24*21/24;gold.G18=g24*18/24;gold.GP=g24*21/24*8;gold.OZ=oz*egp}
+    st.live={ok:true,at:new Date(),from:fxSrc.n,fx,gold};
+    st.liveHist.push({t:Date.now(),y:egp});if(st.liveHist.length>180)st.liveHist.shift();
+  }else st.live={ok:false,at:st.live.at,from:"",fx:{},gold:{}};
+  st.next=60;checkAlerts();paintStatus();if(st.tab==="markets")render();
+}
+function paintStatus(){
+  const c=$("#liveChip");
+  if(st.live.ok){c.className="pill live";c.textContent="● مباشر";}else{c.className="pill ind";c.textContent="غير مباشر";}
+  $("#clock").textContent="التحديث التالي بعد "+st.next+" ث";
+}
+setInterval(()=>{st.next=Math.max(0,st.next-1);paintStatus();const el=$("#cd");if(el)el.textContent=st.next},1000);
+setInterval(refreshMarkets,60000);
+
+/* ====================== التنبيهات ====================== */
+const ASSETS=()=>[...fx0.map(f=>({k:f.k,n:f.n+" (بيع)"})),...gold0.map(g=>({k:g.k,n:g.n}))];
+function valOf(k){
+  const f=fx0.find(x=>x.k===k);if(f)return st.live.ok&&st.live.fx[k]?st.live.fx[k]:f.sell;
+  const g=gold0.find(x=>x.k===k);return g?g.p:null;
+}
+function checkAlerts(){
+  const hit=[];
+  st.alerts.forEach(a=>{const v=valOf(a.k);if(v==null)return;const ok=a.dir==="ge"?v>=a.t:v<=a.t;if(ok&&!a.fired){a.fired=true;hit.push(a)}else if(!ok&&a.fired)a.fired=false});
+  if(hit.length){store.set("bsm_alerts",st.alerts);toast("🔔 تنبيه: "+hit.map(a=>a.n+(a.dir==="ge"?" أعلى من ":" أقل من ")+fmt(a.t)).join(" · "))}
+}
+
+/* ====================== الرسم البياني ====================== */
+function chart(series,o={}){
+  const W=640,H=250,pl=50,pr=14,pt=14,pb=30;
+  const all=series.flatMap(s=>s.pts);if(!all.length)return "";
+  let x0=Math.min(...all.map(p=>p.t)),x1=Math.max(...all.map(p=>p.t));if(x0===x1){x0-=864e5;x1+=864e5}
+  let y0=Math.min(...all.map(p=>p.y)),y1=Math.max(...all.map(p=>p.y));if(y0===y1){y0-=1;y1+=1}
+  const pad=(y1-y0)*.12;y0-=pad;y1+=pad;
+  const X=t=>pl+(t-x0)/(x1-x0)*(W-pl-pr),Y=y=>pt+(1-(y-y0)/(y1-y0))*(H-pt-pb);
+  const dec=o.dec??2;
+  let g="";
+  for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3,y=Y(v);g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmt(v,dec)}</text>`}
+  const xt=[x0,(x0+x1)/2,x1];xt.forEach((t,i)=>{g+=`<text x="${X(t)}" y="${H-8}" text-anchor="${i===0?"start":i===2?"end":"middle"}">${esc(dShort(t))}</text>`});
+  series.forEach((s,si)=>{
+    let d="";
+    s.pts.forEach((p,i)=>{d+=(i===0?"M":o.step?"H":"L")+X(p.t).toFixed(1)+(i===0||!o.step?" "+Y(p.y).toFixed(1):"")+(o.step&&i>0?" V"+Y(p.y).toFixed(1):"")+" "});
+    g+=`<path class="l${si+1}" d="${d}"/>`;
+    s.pts.forEach(p=>{const txt=s.name+": "+fmt(p.y,dec)+" — "+dAr(new Date(p.t).toISOString().slice(0,10));
+      g+=`<circle class="${si?"c2":""}" cx="${X(p.t).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4.5" tabindex="0" data-read="${esc(txt)}"><title>${esc(txt)}</title></circle>`});
+  });
+  return `<div class="chartbox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"رسم بياني")}">${g}</svg></div>
+  <div class="read" id="chartRead" aria-live="polite">${series.map((s,i)=>`<span style="color:${i?"var(--gold)":"var(--brand)"}">${i?"╌╌":"──"} ${esc(s.name)}</span>`).join("  &nbsp; ")}</div>
+  <details><summary class="small">عرض البيانات كجدول</summary><div class="tbl-wrap"><table><thead><tr><th class="nosort">التاريخ</th>${series.map(s=>`<th class="nosort">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>
+  ${[...new Set(all.map(p=>p.t))].sort((a,b)=>a-b).map(t=>`<tr><td>${dAr(new Date(t).toISOString().slice(0,10))}</td>${series.map(s=>{const p=s.pts.find(q=>q.t===t);return `<td>${p?fmt(p.y,dec):"—"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+}
+document.addEventListener("pointerover",e=>{const c=e.target.closest&&e.target.closest("circle[data-read]");if(c){const r=$("#chartRead");if(r)r.textContent=c.dataset.read}});
+document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest("circle[data-read]");if(c){const r=$("#chartRead");if(r)r.textContent=c.dataset.read}});
+
+/* ====================== التبويبات ====================== */
+const TABS=[["banks","مقارنة البنوك"],["duel","بنك مقابل بنك"],["cbe","البنك المركزي"],["markets","الذهب والعملات"],["tools","الحاسبات"],["alerts","التنبيهات"],["favs","المفضلة"],["compare","جنب بعض"]];
+function paintTabs(){
+  $("#tabs").innerHTML=TABS.map(([id,l])=>`<button data-t="${id}" ${st.tab===id?'aria-current="page"':""}>${l}${id==="favs"&&st.favs.length?` (${st.favs.length})`:""}${id==="compare"&&st.cmp.length?` (${st.cmp.length})`:""}</button>`).join("");
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)});
+function go(t){st.tab=t;try{history.replaceState(null,"","#"+t)}catch(e){location.hash=t}render();window.scrollTo({top:0});$("#app").focus({preventScroll:true})}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(x=>x[0]===h)&&h!==st.tab){st.tab=h;render()}});
+function render(){
+  paintTabs();
+  ({banks:vBanks,duel:vDuel,cbe:vCbe,markets:vMarkets,tools:vTools,alerts:vAlerts,favs:vFavs,compare:vCompare})[st.tab]($("#app"));
+  paintStatus();
+}
+
+/* ====================== مقارنة البنوك ====================== */
+function rowsFor(t){
+  const T=TYPES[t];let rows=T.rows.map((r,i)=>({...r,_i:i}));
+  if(st.q){const q=st.q.toLowerCase();rows=rows.filter(r=>[r.bank,r.name,r.kind,r.pay,r.fee,r.cash,r.ten].join(" ").toLowerCase().includes(q))}
+  if(st.bank)rows=rows.filter(r=>r.cb===st.bank);
+  if(st.f1&&T.fl[0])rows=rows.filter(r=>r[T.fl[0][1]]===st.f1);
+  if(st.f2&&T.fl[1])rows=rows.filter(r=>r[T.fl[1][1]]===st.f2);
+  const [k,d]=st.sort[t];
+  rows.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"ar"))*d});
+  return rows;
+}
+function cell(t,c,r){
+  const k=c[0];
+  if(k==="src")return `${srcLink(r.src)}<br><span class="src">${dAr(r.date)}</span>${r.old?` <span class="pill old" title="رقم سابق لقرار المركزي في 29 أكتوبر 2026 وقد يكون تغيّر">سابق لقرار 29 أكتوبر</span>`:""}${r.expired?` <span class="pill old">قد يكون انتهى</span>`:""}`;
+  if(k==="rate"&&t==="loans")return ltr(r.rl);
+  if(k==="rate"||k==="eff")return r[k]==null?"—":ltr(fmt(r[k])+"%");
+  if(k==="max"||k==="min"||(k==="fee"&&t==="cards"))return r[k]==null?"—":ltr(fmt0(r[k]));
+  if(k==="yrs")return ltr(r.yrs);
+  if(k==="kind")return `<span class="pill gray">${esc(r.kind)}</span>`;
+  if(k==="name"&&r.note)return esc(r.name)+`<br><span class="small">${esc(r.note)}</span>`;
+  return esc(r[k]??"—");
+}
+function vBanks(app){
+  const t=st.sub,T=TYPES[t];
+  const banks=[...new Set(T.rows.map(r=>r.cb))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const opt=(i)=>{const f=T.fl[i];if(!f)return "";const vs=[...new Set(T.rows.map(r=>r[f[1]]))];const cur=i?st.f2:st.f1;
+    return `<select id="f${i+1}" aria-label="${f[0]}"><option value="">${f[0]}: الكل</option>${vs.map(b=>`<option ${cur===b?"selected":""}>${esc(b)}</option>`).join("")}</select>`};
+  const topC=Math.max(...certs.filter(c=>!c.old).map(c=>c.rate)),topF=Math.max(...certs.filter(c=>!c.old&&c.kind==="ثابت").map(c=>c.rate));
+  app.innerHTML=`
+  <div class="banner">⚠️ <b>أرقام غير مباشرة:</b> مجمّعة من صحافة مصرفية ومواقع مقارنة (المصدر والتاريخ على كل صف) وليست من واجهة رسمية للبنوك. الصفوف بوسم «سابق لقرار 29 أكتوبر» أقدم من رفع الفائدة وقد تغيّرت. لم أجد أرقامًا منشورة للأهلي الكويتي وبنك أبوظبي الأول (شهادات) وغيرهما، فلم أدرجها بدل التخمين.</div>
+  ${t==="certs"?`<div class="grid g3" style="margin-bottom:12px">
+    <div class="card kpi"><small>أعلى عائد معلن بعد القرار (متغير)</small><b>${ltr(fmt(topC)+"%")}</b></div>
+    <div class="card kpi"><small>أعلى عائد ثابت بعد القرار (3 سنوات)</small><b>${ltr(fmt(topF)+"%")}</b></div>
+    <div class="card kpi"><small>فائدة الإيداع لليلة واحدة (المركزي)</small><b>${ltr(cbe.dep+"%")}</b></div></div>`:""}
+  <div class="sub" role="group" aria-label="نوع المنتج">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" aria-pressed="${t===k}" data-sub="${k}">${v.label}</button>`).join("")}</div>
+  <div class="filters">
+    <input type="search" id="q" aria-label="بحث" placeholder="ابحث باسم البنك أو المنتج…" value="${esc(st.q)}">
+    <select id="fb" aria-label="البنك"><option value="">كل البنوك</option>${banks.map(b=>`<option ${st.bank===b?"selected":""}>${esc(b)}</option>`).join("")}</select>
+    ${opt(0)}${opt(1)}
+    <button class="btn ghost" id="reset">مسح الفلاتر</button>
+  </div>
+  <div id="tbl"></div>`;
+  paintTable();
+}
+function paintTable(){
+  const t=st.sub,T=TYPES[t],rows=rowsFor(t),[sk,sd]=st.sort[t];
+  $("#tbl").innerHTML=`<div class="small" style="margin-bottom:8px" aria-live="polite">${rows.length} نتيجة · اضغط عنوان العمود للترتيب · ☑ للمقارنة (حتى 3) · ★ للمفضلة</div>`+
+  (rows.length?`<table class="resp"><thead><tr><th class="nosort"><span class="sr" style="position:absolute;left:-9999px">إجراءات</span></th>${T.cols.map(c=>`<th scope="col" tabindex="${c[0]==="src"?-1:0}" data-s="${c[0]}" class="${c[0]==="src"?"nosort":""}" ${sk===c[0]?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${c[1]}${sk===c[0]?(sd>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>
+  ${rows.map(r=>{const id=rid(t,r);return `<tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="${esc(id)}" data-i="${r._i}" aria-label="قارن ${esc(r.bank)} ${esc(r.name)}" ${st.cmp.some(x=>x.id===id)?"checked":""}><button class="star ${st.favs.includes(id)?"on":""}" data-f="${esc(id)}" aria-pressed="${st.favs.includes(id)}" aria-label="مفضلة ${esc(r.bank)} ${esc(r.name)}">★</button></td>
+   ${T.cols.map(c=>`<td data-l="${c[1]}" class="${c[0]==="rate"||c[0]==="eff"?"rate":""}">${cell(t,c,r)}</td>`).join("")}</tr>`}).join("")}
+  </tbody></table>`:`<div class="empty card">لا نتائج مطابقة.</div>`);
+}
+const defDir=(t,k)=>((k==="rate"&&(t==="certs"||t==="accts"))||k==="max")?-1:1;
+function sortBy(th){const k=th.dataset.s,cur=st.sort[st.sub];st.sort[st.sub]=[k,cur[0]===k?-cur[1]:defDir(st.sub,k)];paintTable();const n=document.querySelector(`th[data-s="${k}"]`);if(n)n.focus()}
+$("#app").addEventListener("click",e=>{
+  const s=e.target.closest("[data-sub]");if(s){st.sub=s.dataset.sub;st.q="";st.bank="";st.f1="";st.f2="";render();return}
+  const th=e.target.closest("th[data-s]");if(th&&!th.classList.contains("nosort")){sortBy(th);return}
+  const f=e.target.closest("[data-f]");if(f){const id=f.dataset.f;st.favs=st.favs.includes(id)?st.favs.filter(x=>x!==id):[...st.favs,id];store.set("bsm_favs",st.favs);if(st.tab==="banks"){paintTable();paintTabs()}else render();return}
+  if(e.target.id==="reset"){st.q="";st.bank="";st.f1="";st.f2="";render();return}
+  const rm=e.target.closest("[data-rmc]");if(rm){st.cmp=st.cmp.filter(x=>x.id!==rm.dataset.rmc);render();return}
+  const ra=e.target.closest("[data-rma]");if(ra){st.alerts.splice(+ra.dataset.rma,1);store.set("bsm_alerts",st.alerts);render();return}
+  if(e.target.id==="addAlert"){
+    const k=$("#al_k").value,dir=$("#al_d").value,t=parseFloat($("#al_t").value);
+    if(!(t>0)){toast("اكتب سعرًا مستهدفًا صحيحًا");return}
+    const a=ASSETS().find(x=>x.k===k);st.alerts.push({k,n:a.n,dir,t,fired:false});store.set("bsm_alerts",st.alerts);checkAlerts();render();return}
+  if(e.target.id==="refreshNow"){refreshMarkets();return}
+  const ck=e.target.closest("[data-ck]");if(ck){st.chartK=ck.dataset.ck;render();return}
+  if(e.target.id==="copyFav"){const ta=$("#favJson");ta.select();let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(ta.value)}catch(_){}
+    Promise.resolve(ok).then(()=>toast("تم النسخ")).catch(()=>toast("حدّد النص وانسخه يدويًا"));return}
+  if(e.target.id==="restoreFav"){try{const a=JSON.parse($("#favIn").value);if(!Array.isArray(a)||a.some(x=>typeof x!=="string"))throw 0;st.favs=[...new Set([...st.favs,...a])];store.set("bsm_favs",st.favs);toast("تمت الاستعادة");render()}catch(_){toast("النص غير صالح")}return}
+});
+$("#app").addEventListener("keydown",e=>{const th=e.target.closest&&e.target.closest("th[data-s]");if(th&&(e.key==="Enter"||e.key===" ")&&!th.classList.contains("nosort")){e.preventDefault();sortBy(th)}});
+$("#app").addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;paintTable()}});
+$("#app").addEventListener("change",e=>{
+  const id=e.target.id;
+  if(id==="fb"){st.bank=e.target.value;paintTable()}
+  else if(id==="f1"){st.f1=e.target.value;paintTable()}
+  else if(id==="f2"){st.f2=e.target.value;paintTable()}
+  else if(id==="duelA"||id==="duelB"){st.duel=[$("#duelA").value,$("#duelB").value];render()}
+  else if(e.target.classList.contains("cmp")){
+    const cid=e.target.dataset.c;
+    if(e.target.checked){if(st.cmp.length>=3){e.target.checked=false;toast("الحد الأقصى 3 عناصر للمقارنة");return}st.cmp.push({id:cid,t:st.sub})}
+    else st.cmp=st.cmp.filter(x=>x.id!==cid);
+    paintTabs();
+  }
+});
+
+/* ====================== بنك مقابل بنك ====================== */
+function stats(b){
+  const C=certs.filter(r=>r.cb===b),L=loans.filter(r=>r.cb===b),K=cards.filter(r=>r.cb===b),A=accts.filter(r=>r.cb===b);
+  const best=(a,k,dir)=>{const v=a.filter(r=>r[k]!=null);if(!v.length)return null;return v.reduce((m,r)=>(dir>0?r[k]>m[k]:r[k]<m[k])?r:m)};
+  return {n:C.length+L.length+K.length+A.length,
+   cert:best(C,"rate",1),fixed:best(C.filter(r=>r.kind==="ثابت"),"rate",1),
+   loanLow:best(L,"rate",-1),loanMax:best(L,"max",1),
+   cardFee:best(K,"fee",-1),cardEff:best(K,"eff",-1),acct:best(A,"rate",1)};
+}
+function vDuel(app){
+  const all=[...new Set([...certs,...accts,...loans,...cards].map(r=>r.cb))].sort((a,b)=>a.localeCompare(b,"ar"));
+  const [A,B]=st.duel,a=stats(A),b=stats(B);
+  const sel=(id,v)=>`<label class="field">${id==="duelA"?"البنك الأول":"البنك الثاني"}<select id="${id}">${all.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`;
+  const row=(label,k,key,unit,dir,fmtv)=>{
+    const x=a[k],y=b[k];const vx=x?x[key]:null,vy=y?y[key]:null;
+    let wx=false,wy=false;if(vx!=null&&vy!=null&&vx!==vy){wx=dir>0?vx>vy:vx<vy;wy=!wx}
+    const c=(r,v,w)=>r&&v!=null?`<span class="${w?"win":""}">${ltr(fmtv(v)+unit)}${w?' <span aria-label="الأفضل">✓</span>':""}</span><br><span class="small">${esc(r.name)}</span><br><span class="src">${esc(S[r.src].n)}${r.old?" · قبل قرار المركزي":""}</span>`:'<span class="small">لا توجد بيانات منشورة</span>';
+    return `<tr><td>${label}</td><td>${c(x,vx,wx)}</td><td>${c(y,vy,wy)}</td></tr>`};
+  app.innerHTML=`<div class="banner">المقارنة تعتمد على المنتجات المتاحة في قاعدة البيانات فقط؛ «لا توجد بيانات» تعني أننا لم نجد رقمًا منشورًا وليس أن البنك لا يقدّم المنتج. ✓ = الأفضل بين الرقمين.</div>
+  <div class="grid g2" style="margin-bottom:12px">${sel("duelA",A)}${sel("duelB",B)}</div>
+  <div class="tbl-wrap"><table class="duel"><thead><tr><th class="nosort">البند</th><th class="nosort">${esc(A)}</th><th class="nosort">${esc(B)}</th></tr></thead><tbody>
+  <tr><td>عدد المنتجات المسجّلة</td><td>${a.n}</td><td>${b.n}</td></tr>
+  ${row("أعلى عائد شهادة","cert","rate","%",1,v=>fmt(v))}
+  ${row("أعلى عائد شهادة ثابتة","fixed","rate","%",1,v=>fmt(v))}
+  ${row("أعلى عائد حساب","acct","rate","%",1,v=>fmt(v))}
+  ${row("أقل فائدة قرض","loanLow","rate","%",-1,v=>fmt(v))}
+  ${row("أعلى حد تمويل","loanMax","max"," ج.م",1,v=>fmt0(v))}
+  ${row("أقل رسوم سنوية لبطاقة","cardFee","fee"," ج.م",-1,v=>fmt0(v))}
+  ${row("أقل فائدة فعلية لبطاقة","cardEff","eff","%",-1,v=>fmt(v))}
+  </tbody></table></div>`;
+}
+
+/* ====================== البنك المركزي ====================== */
+function vCbe(app){
+  const ser=[{name:"عائد الإيداع لليلة",pts:CBEH.dep.map(p=>({t:tms(p[0]),y:p[1]}))},{name:"عائد الإقراض لليلة",pts:CBEH.lend.map(p=>({t:tms(p[0]),y:p[1]}))}];
+  app.innerHTML=`
+  <div class="banner">الأسعار بعد قرار لجنة السياسة النقدية في <b>${dAr(cbe.date)}</b> (رفع 100 نقطة أساس). القيم من تقرير مصراوي عن القرار وليست من موقع المركزي مباشرةً — <a href="https://www.cbe.org.eg" target="_blank" rel="noopener">الموقع الرسمي للمركزي</a> · <span class="pill ind">غير مباشر</span></div>
+  <div class="grid g4">
+   <div class="card kpi"><small>عائد الإيداع لليلة واحدة</small><b>${ltr(cbe.dep+"%")}</b></div>
+   <div class="card kpi"><small>عائد الإقراض لليلة واحدة</small><b>${ltr(cbe.lend+"%")}</b></div>
+   <div class="card kpi"><small>سعر العملية الرئيسية</small><b>${ltr(cbe.main+"%")}</b></div>
+   <div class="card kpi"><small>سعر الائتمان والخصم</small><b>${ltr(cbe.disc+"%")}</b></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h2>مسار سعر الفائدة (ديسمبر 2025 — الآن)</h2>${chart(ser,{step:1,label:"مسار عائد الإيداع والإقراض لليلة واحدة",dec:0})}
+   <div class="src">المصادر: ${srcLink("ar25")} · ${srcLink("ar212")} · ${srcLink("msr")}. تثبيت الفائدة بين القرارات لا يظهر كنقاط لأن التغيير لم يحدث.</div></div>
+  <div class="grid g2" style="margin-top:12px;align-items:start">
+   <div class="card"><h2>قرارات لجنة السياسة النقدية</h2>
+    <ul class="tl">${timeline.map(x=>`<li class="${x.c}"><b class="${x.c==="up"?"up-t":x.c==="down"?"down-t":""}">${x.d} — ${x.t}</b><span>${esc(x.x)}</span><br>${srcLink(x.s)}</li>`).join("")}</ul>
+    <div class="small">موعد الاجتماع التالي غير مذكور في المصادر التي رجعنا لها.</div></div>
+   <div class="grid">
+    <div class="card"><h2>التضخم (سبتمبر 2026)</h2>
+     <div class="grid g2"><div class="kpi"><small>سنوي — عام</small><b>13.9%</b></div><div class="kpi"><small>سنوي — أساسي</small><b>14.1%</b></div>
+     <div class="kpi"><small>شهري — عام</small><b>1.3%</b></div><div class="kpi"><small>شهري — أساسي</small><b>0.8%</b></div></div>
+     <div class="small" style="margin-top:6px">المستهدف 7% (± 2 نقطة). المصادر: ${srcLink("msr")} و${srcLink("cnbc")}.</div></div>
+    <div class="card"><h2>أحدث الأخبار</h2>
+     ${news.map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="small">${dAr(n.d)}</span><br>${esc(n.t)}<br>${srcLink(n.s)}</div>`).join("")}</div>
+   </div></div>`;
+}
+
+/* ====================== الذهب والعملات ====================== */
+function vMarkets(app){
+  const L=st.live,mid=k=>L.ok&&L.fx[k]?ltr(fmt(L.fx[k])):"—";
+  const names={USD:"دولار",EUR:"يورو",GBP:"إسترليني",G24:"ذهب 24",G21:"ذهب 21",G18:"ذهب 18",GP:"الجنيه الذهب"};
+  const k=st.chartK,H=HIST[k];
+  const ser=[{name:H[0],pts:H[1].map(p=>({t:tms(p[0]),y:p[1]}))}];
+  if(k==="USD"&&st.liveHist.length>1)ser.push({name:"دولار — وسيط مباشر (هذه الجلسة)",pts:st.liveHist.map(p=>({t:p.t,y:p.y}))});
+  const stRows=LIVE.map(s=>{const r=st.src[s.id];const lab=!r?["gray","لم يُجرَّب بعد"]:r.state==="ok"?["live","نجح"]:r.state==="csp"?["old","محجوب (CSP)"]:r.state==="warn"?["ind","مرفوض"]:["old","فشل"];
+    return `<tr><td data-l="المصدر">${esc(s.n)}</td><td data-l="الحالة"><span class="pill ${lab[0]}">${lab[1]}</span></td><td data-l="المدة">${r?r.ms+" ms":"—"}</td><td data-l="آخر محاولة">${r?r.at.toLocaleTimeString("ar-EG-u-nu-latn"):"—"}</td><td data-l="تفاصيل">${esc(r&&r.msg||"")}</td></tr>`}).join("");
+  app.innerHTML=`
+  <div class="banner">${L.ok?`<span class="pill live">● مباشر</span> المصدر: ${esc(L.from)} — ${L.at.toLocaleTimeString("ar-EG-u-nu-latn")}.`:`<span class="pill ind">غير مباشر</span> لم ينجح أي مصدر حي، فتُعرض <b>آخر قيمة معروفة بتاريخ ${dAr(MKT_DATE)}</b>.`}
+   يحاول التطبيق مصادر متعددة كل 60 ثانية (التالي بعد <b id="cd">${st.next}</b> ث) <button class="btn sm ghost" id="refreshNow">تحديث الآن</button></div>
+  <div class="card" style="margin-bottom:12px"><h2>العملات مقابل الجنيه المصري</h2>
+   <div class="tbl-wrap"><table class="resp"><thead><tr><th class="nosort">العملة</th><th class="nosort">شراء</th><th class="nosort">بيع</th><th class="nosort">التغير</th><th class="nosort">وسيط مباشر</th></tr></thead><tbody>
+   ${fx0.map(f=>`<tr><td data-l="العملة"><b>${f.n}</b> <span class="small">${f.k}</span></td><td data-l="شراء" class="rate">${ltr(fmt(f.buy))}</td><td data-l="بيع" class="rate">${ltr(fmt(f.sell))}</td><td data-l="التغير" class="small">${ltr(f.chg)}</td><td data-l="وسيط مباشر">${mid(f.k)}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="src" style="margin-top:6px">المصدر: ${srcLink("bgT")} بتاريخ ${dAr(MKT_DATE)} (أسعار المركزي كما تعرضها بنكي).</div></div>
+  <div class="card" style="margin-bottom:12px"><h2>الذهب (جنيه مصري)</h2>
+   <div class="tbl-wrap"><table class="resp"><thead><tr><th class="nosort">الصنف</th><th class="nosort">السعر</th><th class="nosort">التغير</th><th class="nosort">عالمي محسوب (مباشر)</th></tr></thead><tbody>
+   ${gold0.map(g=>`<tr><td data-l="الصنف"><b>${g.n}</b></td><td data-l="السعر" class="rate">${ltr(fmt0(g.p))}</td><td data-l="التغير" class="small">${ltr(g.chg)}</td><td data-l="عالمي محسوب">${L.ok&&L.gold[g.k]?ltr(fmt0(L.gold[g.k])):"—"}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="src" style="margin-top:6px">${srcLink("bgT")} · ${dAr(MKT_DATE)}. سعر الشراء والبيع منفصلين غير متاح في المصدر. العمود الأخير (إن ظهر) سعر عالمي خام بلا مصنعية ولا فارق السوق المحلي.</div></div>
+  <div class="card" style="margin-bottom:12px"><h2>تغيّر الأسعار</h2>
+   <div class="sub" role="group" aria-label="اختر الأصل">${Object.keys(HIST).map(x=>`<button class="chip" data-ck="${x}" aria-pressed="${x===k}">${names[x]}</button>`).join("")}</div>
+   ${chart(ser,{label:"تغيّر "+H[0],dec:k.startsWith("G")?0:2})}
+   <div class="src">المصدر: ${srcLink("bgT")} — لقطات بتواريخ 29 أكتوبر و2 و3 و4 و5 و12 و26 نوفمبر 2026 فقط (ليست سلسلة يومية كاملة)${H[1].length<3?"؛ الذهب لديه نقطتان فقط":""}.</div></div>
+  <div class="card"><h2>حالة مصادر التحديث الحي</h2>
+   <div class="tbl-wrap"><table class="resp"><thead><tr><th class="nosort">المصدر</th><th class="nosort">الحالة</th><th class="nosort">المدة</th><th class="nosort">آخر محاولة</th><th class="nosort">تفاصيل</th></tr></thead><tbody>${stRows}</tbody></table></div>
+   <div class="small" style="margin-top:6px">صفحات Artifact تعمل داخل إطار معزول يمنع غالبًا الاتصال بمواقع خارجية (fetch). إن ظهر «محجوب (CSP)» فالأسعار المعروضة آخر قيمة معروفة، وليست لحظية.</div></div>`;
+}
+
+/* ====================== الحاسبات ====================== */
+function vTools(app){
+  app.innerHTML=`<div class="grid g2" style="align-items:start">
+  <div class="card"><h2>💰 حاسبة عائد شهادة الادخار</h2>
+   <div class="grid g2">
+    <label class="field">المبلغ (ج.م)<input id="c_a" type="number" value="100000" min="0" inputmode="decimal"></label>
+    <label class="field">العائد السنوي %<input id="c_r" type="number" value="20.5" step="0.05" min="0" inputmode="decimal"></label>
+    <label class="field">المدة (سنوات)<input id="c_y" type="number" value="3" step="0.5" min="0" inputmode="decimal"></label>
+    <label class="field">دورية الصرف<select id="c_p"><option value="12">شهري</option><option value="4">ربع سنوي</option><option value="2">نصف سنوي</option><option value="1">سنوي</option></select></label>
+   </div><div id="c_o" class="res" aria-live="polite"></div>
+   <div class="small" style="margin-top:6px">حساب تقريبي قبل أي ضرائب أو رسوم. الشهادات المتغيرة قد يتغير عائدها.</div></div>
+  <div class="card"><h2>🧾 حاسبة القسط (فائدة متناقصة)</h2>
+   <div class="grid g2">
+    <label class="field">مبلغ القرض<input id="l_a" type="number" value="200000" min="0" inputmode="decimal"></label>
+    <label class="field">الفائدة السنوية %<input id="l_r" type="number" value="22" step="0.05" min="0" inputmode="decimal"></label>
+    <label class="field">المدة (سنوات)<input id="l_y" type="number" value="5" step="0.5" min="0.5" inputmode="decimal"></label>
+    <label class="field">مصاريف إدارية %<input id="l_f" type="number" value="1" step="0.1" min="0" inputmode="decimal"></label>
+   </div><div id="l_o" class="res" aria-live="polite"></div></div>
+  <div class="card"><h2>🥇 حاسبة قيمة الذهب</h2>
+   <div class="grid g2">
+    <label class="field">الوزن (جرام)<input id="g_w" type="number" value="10" min="0" inputmode="decimal"></label>
+    <label class="field">العيار<select id="g_k"><option value="G24">24</option><option value="G21" selected>21</option><option value="G18">18</option></select></label>
+   </div><div id="g_o" class="res" aria-live="polite"></div><div class="small" style="margin-top:6px">بسعر السوق المعروض آخر مرة (${dAr(MKT_DATE)}) بدون مصنعية.</div></div>
+  <div class="card"><h2>💱 محوّل العملات</h2>
+   <div class="grid g2">
+    <label class="field">المبلغ<input id="x_a" type="number" value="100" min="0" inputmode="decimal"></label>
+    <label class="field">العملة<select id="x_c">${fx0.map(f=>`<option value="${f.k}">${f.n}</option>`).join("")}</select></label>
+    <label class="field">الاتجاه<select id="x_d"><option value="sell">شراء العملة (بسعر البيع)</option><option value="buy">بيع العملة (بسعر الشراء)</option></select></label>
+   </div><div id="x_o" class="res" aria-live="polite"></div></div></div>`;
+  const calc=()=>{
+    const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:NaN};
+    const a=num("#c_a"),r=num("#c_r")/100,y=num("#c_y"),p=+$("#c_p").value;
+    $("#c_o").innerHTML=[a,r,y].some(isNaN)?`<div>أدخل قيمًا صحيحة</div>`:`<div><span>العائد لكل دورية</span><b>${fmt(a*r/p)} ج.م</b></div><div><span>إجمالي العوائد (صرف دوري)</span><b>${fmt(a*r*y)} ج.م</b></div><div><span>القيمة لو أُعيد استثمار العائد بنفس الدورية</span><b>${fmt(a*Math.pow(1+r/p,p*y))} ج.م</b></div>`;
+    const la=num("#l_a"),lr=num("#l_r")/100/12,n=Math.round(num("#l_y")*12),lf=num("#l_f")/100;
+    $("#l_o").innerHTML=[la,lr,lf].some(isNaN)||!(n>0)?`<div>أدخل قيمًا صحيحة</div>`:(()=>{const pm=lr?la*lr/(1-Math.pow(1+lr,-n)):la/n;return `<div><span>القسط الشهري</span><b>${fmt(pm)} ج.م</b></div><div><span>إجمالي الفوائد</span><b>${fmt(pm*n-la)} ج.م</b></div><div><span>المصاريف الإدارية</span><b>${fmt(la*lf)} ج.م</b></div><div><span>إجمالي السداد</span><b>${fmt(pm*n+la*lf)} ج.م</b></div>`})();
+    const g=gold0.find(x=>x.k===$("#g_k").value)||gold0[1],w=num("#g_w");
+    $("#g_o").innerHTML=isNaN(w)?`<div>أدخل وزنًا صحيحًا</div>`:`<div><span>القيمة التقريبية</span><b>${fmt0(w*g.p)} ج.م</b></div><div><span>سعر الجرام</span><span>${fmt0(g.p)} ج.م</span></div>`;
+    const f=fx0.find(x=>x.k===$("#x_c").value)||fx0[0],rate=$("#x_d").value==="sell"?f.sell:f.buy,xa=num("#x_a");
+    $("#x_o").innerHTML=isNaN(xa)?`<div>أدخل مبلغًا صحيحًا</div>`:`<div><span>بالجنيه المصري</span><b>${fmt(xa*rate)} ج.م</b></div><div><span>السعر المستخدم</span><span>${fmt(rate)}</span></div>`;
+  };
+  app.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));calc();
+}
+
+/* ====================== التنبيهات ====================== */
+function vAlerts(app){
+  app.innerHTML=`<div class="banner">🔔 التنبيهات تُفحص كل دقيقة <b>أثناء فتح الصفحة فقط</b>، وتُحفظ على جهازك${storeOK?"":" (الحفظ المحلي غير متاح في هذا العرض فلن تبقى بعد إغلاق الصفحة)"}. لا تصل إشعارات خارج الصفحة. السعر المقارن هو آخر قيمة معروفة أو الوسيط المباشر إن توفر.</div>
+  <div class="card"><h2>إضافة تنبيه سعر</h2>
+   <div class="grid g4">
+    <label class="field">الأصل<select id="al_k">${ASSETS().map(a=>`<option value="${a.k}">${a.n}</option>`).join("")}</select></label>
+    <label class="field">عندما يكون السعر<select id="al_d"><option value="ge">أعلى من أو يساوي</option><option value="le">أقل من أو يساوي</option></select></label>
+    <label class="field">السعر المستهدف<input id="al_t" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label class="field">&nbsp;<button class="btn" id="addAlert">إضافة</button></label>
+   </div></div>
+  <div class="card" style="margin-top:12px"><h2>تنبيهاتك</h2>
+   ${st.alerts.length?st.alerts.map((a,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span>${esc(a.n)} ${a.dir==="ge"?"أعلى من أو يساوي":"أقل من أو يساوي"} <b>${ltr(fmt(a.t))}</b> <span class="small">(الآن ${ltr(fmt(valOf(a.k)))})</span> ${a.fired?'<span class="pill live">تحقق</span>':'<span class="pill gray">بانتظار</span>'}</span><button class="btn sm ghost" data-rma="${i}" aria-label="حذف التنبيه">حذف</button></div>`).join(""):`<div class="empty">لا توجد تنبيهات بعد.</div>`}</div>`;
+}
+
+/* ====================== المفضلة والمقارنة ====================== */
+function allItems(){const o=[];Object.entries(TYPES).forEach(([t,T])=>T.rows.forEach(r=>o.push({id:rid(t,r),t,r})));return o}
+function itemCard(it,withRm){
+  const T=TYPES[it.t];
+  return `<div class="card cmpcard"><span class="pill gray">${T.label}</span> ${withRm?`<button class="btn sm ghost" style="float:left" data-rmc="${esc(it.id)}">إزالة</button>`:`<button class="star on" style="float:left" data-f="${esc(it.id)}" aria-label="إزالة من المفضلة">★</button>`}
+   <h3 style="margin-top:6px">${esc(it.r.bank)}</h3><div>${esc(it.r.name)}</div><dl>
+   ${T.cols.filter(c=>!["bank","name","src"].includes(c[0])).map(c=>`<dt>${c[1]}</dt><dd>${cell(it.t,c,it.r)}</dd>`).join("")}
+   <dt>المصدر</dt><dd>${cell(it.t,["src"],it.r)}</dd></dl></div>`;
+}
+function vFavs(app){
+  const its=allItems().filter(x=>st.favs.includes(x.id));
+  const backup=JSON.stringify(st.favs);
+  app.innerHTML=`<div class="banner">${storeOK?"المفضلة تُحفظ في متصفحك على هذا الجهاز فقط.":"⚠️ الحفظ المحلي غير متاح في هذا العرض."} للنقل بين الأجهزة: انسخ النسخة الاحتياطية ثم الصقها في «استعادة» على الجهاز الآخر.</div>
+  ${its.length?`<div class="cmpgrid">${its.map(i=>itemCard(i,false)).join("")}</div>`:`<div class="empty card">لم تضف شيئًا للمفضلة بعد. اضغط ★ بجانب أي منتج في «مقارنة البنوك».</div>`}
+  <div class="card" style="margin-top:12px"><h2>نسخة احتياطية / استعادة</h2>
+   <label class="field">النسخة الحالية<textarea id="favJson" readonly>${esc(backup)}</textarea></label>
+   <button class="btn sm" id="copyFav" style="margin:8px 0">نسخ</button>
+   <label class="field">استعادة من نص<textarea id="favIn" placeholder='["certs|…"]'></textarea></label>
+   <button class="btn sm ghost" id="restoreFav" style="margin-top:8px">استعادة</button></div>`;
+}
+function vCompare(app){
+  const all=allItems(),its=st.cmp.map(c=>all.find(x=>x.id===c.id)).filter(Boolean);
+  app.innerHTML=its.length?`<div class="small" style="margin-bottom:8px">قارن حتى 3 منتجات جنب بعض. للإضافة حدّد ☑ بجانب أي منتج في «مقارنة البنوك».</div><div class="cmpgrid">${its.map(i=>itemCard(i,true)).join("")}</div>`:`<div class="empty card">لا توجد عناصر للمقارنة. حدّد ☑ بجانب منتجين أو ثلاثة في «مقارنة البنوك»، أو جرّب «بنك مقابل بنك».</div>`;
+}
+
+/* ====================== تشغيل ====================== */
+(function init(){
+  const h=location.hash.slice(1);if(TABS.some(x=>x[0]===h))st.tab=h;
+  render();checkAlerts();refreshMarkets();
+})();
+</script>
+
+
+</body></html>
