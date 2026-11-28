@@ -123,6 +123,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 .win{color:var(--ok);font-weight:800}
 .duel td:first-child{font-weight:700;color:var(--mute);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#tbl{overflow-x:auto}td[data-l="مقابل الزراعي"]{min-width:110px}
 .abehero{border:2px solid var(--brand);background:linear-gradient(180deg,var(--okbg),var(--card) 70%);margin-bottom:14px}
 .abehead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.abehead h2{margin:0;font-size:18px}
 .abelogo{font-size:28px;width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
@@ -154,7 +155,6 @@ tr.abe td:first-child{font-weight:800}
     <div class="card kpi"><small>أعلى عائد معلن بعد القرار (متغير)</small><b><bdi dir="ltr">20.50%</bdi></b></div>
     <div class="card kpi"><small>أعلى عائد ثابت بعد القرار (3 سنوات)</small><b><bdi dir="ltr">19.00%</bdi></b></div>
     <div class="card kpi"><small>فائدة الإيداع لليلة واحدة (المركزي)</small><b><bdi dir="ltr">20%</bdi></b></div></div>
-  ${abeHero(t)}
   <div class="sub" role="group" aria-label="نوع المنتج"><button class="chip" aria-pressed="true" data-sub="certs">شهادات الادخار</button><button class="chip" aria-pressed="false" data-sub="accts">الحسابات</button><button class="chip" aria-pressed="false" data-sub="loans">القروض الشخصية</button><button class="chip" aria-pressed="false" data-sub="cards">بطاقات الائتمان</button></div>
   <div class="filters">
     <input type="search" id="q" aria-label="بحث" placeholder="ابحث باسم البنك أو المنتج…" value="">
@@ -554,6 +554,7 @@ function vBanks(app){
     <div class="card kpi"><small>أعلى عائد معلن بعد القرار (متغير)</small><b>${ltr(fmt(topC)+"%")}</b></div>
     <div class="card kpi"><small>أعلى عائد ثابت بعد القرار (3 سنوات)</small><b>${ltr(fmt(topF)+"%")}</b></div>
     <div class="card kpi"><small>فائدة الإيداع لليلة واحدة (المركزي)</small><b>${ltr(cbe.dep+"%")}</b></div></div>`:""}
+  ${abeHero(t)}
   <div class="sub" role="group" aria-label="نوع المنتج">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" aria-pressed="${t===k}" data-sub="${k}">${v.label}</button>`).join("")}</div>
   <div class="filters">
     <input type="search" id="q" aria-label="بحث" placeholder="ابحث باسم البنك أو المنتج…" value="${esc(st.q)}">
