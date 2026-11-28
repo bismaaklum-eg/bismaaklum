@@ -124,6 +124,7 @@ footer{color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);paddi
 .duel td:first-child{font-weight:700;color:var(--mute);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 #tbl{overflow-x:auto}td[data-l="مقابل الزراعي"]{min-width:110px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .abehero{border:2px solid var(--brand);background:linear-gradient(180deg,var(--okbg),var(--card) 70%);margin-bottom:14px}
 .abehead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.abehead h2{margin:0;font-size:18px}
 .abelogo{font-size:28px;width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
@@ -133,7 +134,7 @@ tr.abe{background:var(--okbg)!important;box-shadow:inset -4px 0 0 var(--brand)}
 tr.abe td:first-child{font-weight:800}
 .pill.base{background:var(--brand);color:#fff}
 .delta{font-weight:800;white-space:nowrap}.delta.up{color:var(--ok)}.delta.dn{color:var(--bad)}
-@media(max-width:720px){.abehero{padding:12px}.abehead h2{font-size:16px}.kpi b{font-size:22px}header.top{padding-top:12px}.logo b{font-size:22px}table.resp tr.abe{border:2px solid var(--brand)}}
+@media(max-width:720px){.card.kpi{padding:8px 12px}.g3 .kpi b{font-size:20px}.abehero{padding:12px}.abehead h2{font-size:16px}.kpi b{font-size:22px}header.top{padding-top:12px}.logo b{font-size:22px}table.resp tr.abe{border:2px solid var(--brand)}}
 </style>
 </head>
 <body>
@@ -162,7 +163,7 @@ tr.abe td:first-child{font-weight:800}
     <select id="f1" aria-label="النوع"><option value="">النوع: الكل</option><option>متغير</option><option>ثابت</option></select><select id="f2" aria-label="الدورية"><option value="">الدورية: الكل</option><option>شهري</option><option>ربع سنوي</option><option>يومي</option><option>نصف سنوي</option><option>سنوي</option></select>
     <button class="btn ghost" id="reset">مسح الفلاتر</button>
   </div>
-  <div id="tbl"><div class="small" style="margin-bottom:8px" aria-live="polite">26 نتيجة · اضغط عنوان العمود للترتيب · ☑ للمقارنة (حتى 3) · ★ للمفضلة</div><table class="resp"><thead><tr><th class="nosort"><span class="sr" style="position:absolute;left:-9999px">إجراءات</span></th><th scope="col" tabindex="0" data-s="bank" class="">البنك</th><th scope="col" tabindex="0" data-s="name" class="">الشهادة</th><th scope="col" tabindex="0" data-s="kind" class="">النوع</th><th scope="col" tabindex="0" data-s="rate" class="" aria-sort="descending">العائد السنوي ▼</th><th scope="col" tabindex="0" data-s="pay" class="">دورية الصرف</th><th scope="col" tabindex="0" data-s="yrs" class="">المدة (سنوات)</th><th scope="col" tabindex="0" data-s="min" class="">الحد الأدنى (ج.م)</th><th scope="col" tabindex="-1" data-s="src" class="nosort">المصدر</th></tr></thead><tbody>
+  <div id="tbl"><div class="small" style="margin-bottom:8px" aria-live="polite">26 نتيجة · اضغط عنوان العمود للترتيب · ☑ للمقارنة (حتى 3) · ★ للمفضلة</div><table class="resp"><thead><tr><th class="nosort"><span class="sr">إجراءات</span></th><th scope="col" tabindex="0" data-s="bank" class="">البنك</th><th scope="col" tabindex="0" data-s="name" class="">الشهادة</th><th scope="col" tabindex="0" data-s="kind" class="">النوع</th><th scope="col" tabindex="0" data-s="rate" class="" aria-sort="descending">العائد السنوي ▼</th><th scope="col" tabindex="0" data-s="pay" class="">دورية الصرف</th><th scope="col" tabindex="0" data-s="yrs" class="">المدة (سنوات)</th><th scope="col" tabindex="0" data-s="min" class="">الحد الأدنى (ج.م)</th><th scope="col" tabindex="-1" data-s="src" class="nosort">المصدر</th></tr></thead><tbody>
   <tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك الأهلي المصري|البلاتينية — عائد متغير|شهري" data-i="0" aria-label="قارن البنك الأهلي المصري البلاتينية — عائد متغير"><button class="star " data-f="certs|البنك الأهلي المصري|البلاتينية — عائد متغير|شهري" aria-pressed="false" aria-label="مفضلة البنك الأهلي المصري البلاتينية — عائد متغير">★</button></td>
    <td data-l="البنك" class="">البنك الأهلي المصري</td><td data-l="الشهادة" class="">البلاتينية — عائد متغير</td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.banker.news/161376" target="_blank" rel="noopener">بانكر نيوز — 18 نوفمبر 2026</a></span><br><span class="src">18 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك التجاري الدولي CIB|ثلاثية متغيرة العائد|شهري" data-i="3" aria-label="قارن البنك التجاري الدولي CIB ثلاثية متغيرة العائد"><button class="star " data-f="certs|البنك التجاري الدولي CIB|ثلاثية متغيرة العائد|شهري" aria-pressed="false" aria-label="مفضلة البنك التجاري الدولي CIB ثلاثية متغيرة العائد">★</button></td>
    <td data-l="البنك" class="">البنك التجاري الدولي CIB</td><td data-l="الشهادة" class="">ثلاثية متغيرة العائد<br><span class="small">سارٍ منذ 2 نوفمبر 2026</span></td><td data-l="النوع" class=""><span class="pill gray">متغير</span></td><td data-l="العائد السنوي" class="rate"><bdi dir="ltr">20.50%</bdi></td><td data-l="دورية الصرف" class="">شهري</td><td data-l="المدة (سنوات)" class=""><bdi dir="ltr">3</bdi></td><td data-l="الحد الأدنى (ج.م)" class="">—</td><td data-l="المصدر" class=""><span class="src"><a href="https://www.albawabhnews.com/5432467" target="_blank" rel="noopener">البوابة نيوز — 7 نوفمبر 2026</a></span><br><span class="src">7 نوفمبر 2026</span></td></tr><tr><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="certs|البنك التجاري الدولي CIB|Everyday — عائد يومي متغير|يومي" data-i="4" aria-label="قارن البنك التجاري الدولي CIB Everyday — عائد يومي متغير"><button class="star " data-f="certs|البنك التجاري الدولي CIB|Everyday — عائد يومي متغير|يومي" aria-pressed="false" aria-label="مفضلة البنك التجاري الدولي CIB Everyday — عائد يومي متغير">★</button></td>
@@ -550,11 +551,11 @@ function vBanks(app){
   const topC=Math.max(...certs.filter(c=>!c.old).map(c=>c.rate)),topF=Math.max(...certs.filter(c=>!c.old&&c.kind==="ثابت").map(c=>c.rate));
   app.innerHTML=`
   <div class="banner">⚠️ <b>أرقام غير مباشرة:</b> مجمّعة من صحافة مصرفية ومواقع مقارنة (المصدر والتاريخ على كل صف) وليست من واجهة رسمية للبنوك. الصفوف بوسم «سابق لقرار 29 أكتوبر» أقدم من رفع الفائدة وقد تغيّرت. لم أجد أرقامًا منشورة للأهلي الكويتي وبنك أبوظبي الأول (شهادات) وغيرهما، فلم أدرجها بدل التخمين.</div>
+  ${abeHero(t)}
   ${t==="certs"?`<div class="grid g3" style="margin-bottom:12px">
     <div class="card kpi"><small>أعلى عائد معلن بعد القرار (متغير)</small><b>${ltr(fmt(topC)+"%")}</b></div>
     <div class="card kpi"><small>أعلى عائد ثابت بعد القرار (3 سنوات)</small><b>${ltr(fmt(topF)+"%")}</b></div>
     <div class="card kpi"><small>فائدة الإيداع لليلة واحدة (المركزي)</small><b>${ltr(cbe.dep+"%")}</b></div></div>`:""}
-  ${abeHero(t)}
   <div class="sub" role="group" aria-label="نوع المنتج">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" aria-pressed="${t===k}" data-sub="${k}">${v.label}</button>`).join("")}</div>
   <div class="filters">
     <input type="search" id="q" aria-label="بحث" placeholder="ابحث باسم البنك أو المنتج…" value="${esc(st.q)}">
@@ -568,7 +569,7 @@ function vBanks(app){
 function paintTable(){
   const t=st.sub,T=TYPES[t],rows=rowsFor(t),[sk,sd]=st.sort[t];
   $("#tbl").innerHTML=`<div class="small" style="margin-bottom:8px" aria-live="polite">${rows.length} نتيجة · اضغط عنوان العمود للترتيب · ☑ للمقارنة (حتى 3) · ★ للمفضلة</div>`+
-  (rows.length?`<table class="resp"><thead><tr><th class="nosort"><span class="sr" style="position:absolute;left:-9999px">إجراءات</span></th>${T.cols.map(c=>`<th scope="col" tabindex="${(c[0]==="src"||c[0]==="vs")?-1:0}" data-s="${c[0]}" class="${(c[0]==="src"||c[0]==="vs")?"nosort":""}" ${sk===c[0]?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${c[1]}${sk===c[0]?(sd>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>
+  (rows.length?`<table class="resp"><thead><tr><th class="nosort"><span class="sr">إجراءات</span></th>${T.cols.map(c=>`<th scope="col" tabindex="${(c[0]==="src"||c[0]==="vs")?-1:0}" data-s="${c[0]}" class="${(c[0]==="src"||c[0]==="vs")?"nosort":""}" ${sk===c[0]?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${c[1]}${sk===c[0]?(sd>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>
   ${rows.map(r=>{const id=rid(t,r);return `<tr class="${r.cb===ABE?"abe":""}"><td class="rowtools x" data-l=""><input class="cmp" type="checkbox" data-c="${esc(id)}" data-i="${r._i}" aria-label="قارن ${esc(r.bank)} ${esc(r.name)}" ${st.cmp.some(x=>x.id===id)?"checked":""}><button class="star ${st.favs.includes(id)?"on":""}" data-f="${esc(id)}" aria-pressed="${st.favs.includes(id)}" aria-label="مفضلة ${esc(r.bank)} ${esc(r.name)}">★</button></td>
    ${T.cols.map(c=>`<td data-l="${c[1]}" class="${c[0]==="rate"||c[0]==="eff"?"rate":""}">${cell(t,c,r)}</td>`).join("")}</tr>`}).join("")}
   </tbody></table>`:`<div class="empty card">لا نتائج مطابقة.</div>`);
